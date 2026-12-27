@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 CONFIG_FILE = "config.json"
 DATA_FILE = "paper_data.json"
 
-BASE_URL = "https://api.bybit.com"
+BASE_URL = "https://api.bytick.com"
 FEE_RATE = 0.0006
 MAX_RETRIES = 3
 REQUEST_DELAY = 0.15
