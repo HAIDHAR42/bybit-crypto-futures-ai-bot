@@ -24,8 +24,17 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run paper trading bot
-        run: python bot.py
+      - name: Test Bybit API
+        run: |
+          python -c '
+          import requests
+          url = "https://api.bytick.com/v5/market/instruments-info"
+          params = {"category": "linear", "limit": 10}
+          r = requests.get(url, params=params, timeout=20)
+          print("HTTP STATUS:", r.status_code)
+          print("RESPONSE:", r.text[:1000])
+          '
+        
 
       - name: Save paper trading data
         run: |
