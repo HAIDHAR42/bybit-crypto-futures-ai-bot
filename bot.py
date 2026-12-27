@@ -5,15 +5,25 @@ import time
 import requests
 from datetime import datetime, timezone
 
-# BYBIT CRYPTO FUTURES AI BOT V1.0
+# BYBIT CRYPTO FUTURES AI BOT V2.0
 # PAPER TRADING ONLY - NO REAL ORDERS
 
 CONFIG_FILE = "config.json"
 DATA_FILE = "paper_data.json"
 
 BASE_URL = "https://api.bybit.com"
+FEE_RATE = 0.0006
+MAX_RETRIES = 3
+REQUEST_DELAY = 0.15
+
 SESSION = requests.Session()
-SESSION.headers.update({"User-Agent": "Bybit-Paper-AI-Bot/1.0"})
+SESSION.headers.update({
+    "User-Agent": "Bybit-Crypto-AI-Paper-Bot/2.0"
+})
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
 
 
 def load_config():
@@ -35,37 +45,57 @@ def load_data(config):
 
     data.setdefault("positions", [])
     data.setdefault("trades", [])
+    data.setdefault("last_update", None)
+
     return data
 
 
 def save_data(data):
-    data["last_update"] = datetime.now(
-        timezone.utc
-    ).isoformat()
+    data["last_update"] = now()
 
-    with open(DATA_FILE, "w") as f:
+    temp_file = DATA_FILE + ".tmp"
+
+    with open(temp_file, "w") as f:
         json.dump(data, f, indent=4)
+
+    os.replace(temp_file, DATA_FILE)
 
 
 def api_get(endpoint, params):
-    response = SESSION.get(
-        BASE_URL + endpoint,
-        params=params,
-        timeout=20
-    )
-    response.raise_for_status()
+    for attempt in range(MAX_RETRIES):
+        try:
+            response = SESSION.get(
+                BASE_URL + endpoint,
+                params=params,
+                timeout=25
+            )
 
-    result = response.json()
+            response.raise_for_status()
+            result = response.json()
 
-    if result.get("retCode") != 0:
-        raise ValueError(result.get("retMsg", "Bybit API error"))
+            if result.get("retCode") == 0:
+                return result.get("result", {})
 
-    return result.get("result", {})
+            if result.get("retCode") in (10006, 10018):
+                time.sleep(2 + attempt * 2)
+                continue
+
+            raise ValueError(
+                result.get("retMsg", "Bybit API error")
+            )
+
+        except requests.RequestException:
+            if attempt == MAX_RETRIES - 1:
+                raise
+            time.sleep(2 + attempt)
+
+    raise RuntimeError("Bybit API request failed")
 
 
 def get_all_symbols():
     symbols = []
     cursor = None
+    seen_cursors = set()
 
     while True:
         params = {
@@ -92,10 +122,13 @@ def get_all_symbols():
 
         cursor = result.get("nextPageCursor")
 
-        if not cursor:
+        if not cursor or cursor in seen_cursors:
             break
 
-    return symbols
+        seen_cursors.add(cursor)
+        time.sleep(REQUEST_DELAY)
+
+    return sorted(set(symbols))
 
 
 def get_tickers():
@@ -133,7 +166,7 @@ def fetch_candles(symbol, interval):
             "volume": float(item[5])
         })
 
-    # Ignore the latest potentially unfinished candle
+    # Remove unfinished candle
     return candles[:-1]
 
 
@@ -181,20 +214,36 @@ def calculate_rsi(values, period=14):
         return 100.0
 
     rs = avg_gain / avg_loss
+
     return 100 - (100 / (1 + rs))
 
 
 def calculate_macd(values):
-    if len(values) < 35:
+    if len(values) < 60:
         return None
 
-    fast = calculate_ema(values, 12)
-    slow = calculate_ema(values, 26)
+    macd_values = []
 
-    if fast is None or slow is None:
+    for i in range(34, len(values)):
+        sample = values[:i + 1]
+
+        fast = calculate_ema(sample, 12)
+        slow = calculate_ema(sample, 26)
+
+        macd_values.append(fast - slow)
+
+    signal = calculate_ema(macd_values, 9)
+
+    if signal is None:
         return None
 
-    return fast - slow
+    current_macd = macd_values[-1]
+
+    return {
+        "macd": current_macd,
+        "signal": signal,
+        "histogram": current_macd - signal
+    }
 
 
 def calculate_atr(candles, period=14):
@@ -207,11 +256,13 @@ def calculate_atr(candles, period=14):
         current = candles[i]
         previous = candles[i - 1]
 
-        ranges.append(max(
+        tr = max(
             current["high"] - current["low"],
             abs(current["high"] - previous["close"]),
             abs(current["low"] - previous["close"])
-        ))
+        )
+
+        ranges.append(tr)
 
     return sum(ranges[-period:]) / period
 
@@ -220,14 +271,27 @@ def analyze_market(symbol, config):
     h1 = fetch_candles(symbol, "60")
     m15 = fetch_candles(symbol, "15")
 
+    if len(h1) < 200 or len(m15) < 200:
+        return None
+
     h1_closes = [x["close"] for x in h1]
     m15_closes = [x["close"] for x in m15]
 
-    fast_h1 = calculate_ema(h1_closes, config["ema_fast"])
-    slow_h1 = calculate_ema(h1_closes, config["ema_slow"])
+    fast_h1 = calculate_ema(
+        h1_closes, config["ema_fast"]
+    )
 
-    fast_m15 = calculate_ema(m15_closes, config["ema_fast"])
-    slow_m15 = calculate_ema(m15_closes, config["ema_slow"])
+    slow_h1 = calculate_ema(
+        h1_closes, config["ema_slow"]
+    )
+
+    fast_m15 = calculate_ema(
+        m15_closes, config["ema_fast"]
+    )
+
+    slow_m15 = calculate_ema(
+        m15_closes, config["ema_slow"]
+    )
 
     rsi = calculate_rsi(
         m15_closes, config["rsi_period"]
@@ -236,13 +300,16 @@ def analyze_market(symbol, config):
     macd = calculate_macd(m15_closes)
     atr = calculate_atr(m15)
 
-    if None in (
-        fast_h1, slow_h1, fast_m15,
-        slow_m15, rsi, macd, atr
-    ):
+    if any(x is None for x in (
+        fast_h1, slow_h1,
+        fast_m15, slow_m15,
+        rsi, macd, atr
+    )):
         return None
 
-    volume_values = [x["volume"] for x in m15[-21:-1]]
+    volume_values = [
+        x["volume"] for x in m15[-21:-1]
+    ]
 
     if not volume_values:
         return None
@@ -256,7 +323,7 @@ def analyze_market(symbol, config):
         fast_h1 > slow_h1
         and fast_m15 > slow_m15
         and rsi >= config["minimum_rsi_buy"]
-        and macd > 0
+        and macd["histogram"] > 0
         and volume_confirmed
     )
 
@@ -264,7 +331,7 @@ def analyze_market(symbol, config):
         fast_h1 < slow_h1
         and fast_m15 < slow_m15
         and rsi <= config["maximum_rsi_sell"]
-        and macd < 0
+        and macd["histogram"] < 0
         and volume_confirmed
     )
 
@@ -279,10 +346,18 @@ def analyze_market(symbol, config):
         "symbol": symbol,
         "price": m15[-1]["close"],
         "rsi": rsi,
-        "macd": macd,
+        "macd": macd["macd"],
+        "macd_signal": macd["signal"],
+        "macd_histogram": macd["histogram"],
         "atr": atr,
-        "h1_trend": "BULLISH" if fast_h1 > slow_h1 else "BEARISH",
-        "m15_trend": "BULLISH" if fast_m15 > slow_m15 else "BEARISH",
+        "h1_trend": (
+            "BULLISH" if fast_h1 > slow_h1
+            else "BEARISH"
+        ),
+        "m15_trend": (
+            "BULLISH" if fast_m15 > slow_m15
+            else "BEARISH"
+        ),
         "volume_confirmed": volume_confirmed,
         "signal": signal
     }
@@ -291,22 +366,32 @@ def analyze_market(symbol, config):
 def close_position(data, position, price, reason):
     direction = position["direction"]
 
-    pnl = (
+    gross_pnl = (
         (price - position["entry_price"])
         * position["quantity"]
         * direction
     )
 
-    data["balance"] += pnl
+    exit_fee = price * position["quantity"] * FEE_RATE
+    entry_fee = position.get("entry_fee", 0)
+
+    net_pnl = gross_pnl - entry_fee - exit_fee
+
+    data["balance"] += gross_pnl - exit_fee
 
     data["trades"].append({
         "symbol": position["symbol"],
         "action": "CLOSE",
         "entry_price": position["entry_price"],
         "exit_price": price,
-        "profit": round(pnl, 4),
+        "quantity": position["quantity"],
+        "gross_profit": round(gross_pnl, 4),
+        "entry_fee": round(entry_fee, 4),
+        "exit_fee": round(exit_fee, 4),
+        "net_profit": round(net_pnl, 4),
         "reason": reason,
-        "time": datetime.now(timezone.utc).isoformat()
+        "time": now(),
+        "type": "PAPER"
     })
 
     data["positions"].remove(position)
@@ -315,8 +400,8 @@ def close_position(data, position, price, reason):
         "POSITION CLOSED:",
         position["symbol"],
         reason,
-        "P/L:",
-        round(pnl, 2)
+        "NET P/L:",
+        round(net_pnl, 2)
     )
 
 
@@ -341,6 +426,7 @@ def manage_positions(data, results):
                     data, position,
                     position["stop_loss"], "STOP LOSS"
                 )
+
             elif price >= position["take_profit"]:
                 close_position(
                     data, position,
@@ -353,6 +439,7 @@ def manage_positions(data, results):
                     data, position,
                     position["stop_loss"], "STOP LOSS"
                 )
+
             elif price <= position["take_profit"]:
                 close_position(
                     data, position,
@@ -366,7 +453,10 @@ def open_position(data, result, config):
 
     symbol = result["symbol"]
 
-    if any(p["symbol"] == symbol for p in data["positions"]):
+    if any(
+        p["symbol"] == symbol
+        for p in data["positions"]
+    ):
         return
 
     if len(data["positions"]) >= config["max_open_positions"]:
@@ -385,8 +475,13 @@ def open_position(data, result, config):
 
     direction = 1 if signal == "BUY" else -1
 
-    sl_distance = atr * config["stop_loss_atr_multiplier"]
-    tp_distance = atr * config["take_profit_atr_multiplier"]
+    sl_distance = (
+        atr * config["stop_loss_atr_multiplier"]
+    )
+
+    tp_distance = (
+        atr * config["take_profit_atr_multiplier"]
+    )
 
     risk_amount = (
         data["balance"]
@@ -395,7 +490,7 @@ def open_position(data, result, config):
 
     quantity = risk_amount / sl_distance
 
-    # Limit position notional to 20% of balance
+    # Maximum 20% notional per position
     max_notional = data["balance"] * 0.20
     quantity = min(quantity, max_notional / price)
 
@@ -406,6 +501,11 @@ def open_position(data, result, config):
         stop_loss = price + sl_distance
         take_profit = price - tp_distance
 
+    entry_fee = price * quantity * FEE_RATE
+
+    if entry_fee >= data["balance"]:
+        return
+
     position = {
         "symbol": symbol,
         "direction": direction,
@@ -413,9 +513,11 @@ def open_position(data, result, config):
         "quantity": quantity,
         "stop_loss": stop_loss,
         "take_profit": take_profit,
-        "time": datetime.now(timezone.utc).isoformat()
+        "entry_fee": entry_fee,
+        "time": now()
     }
 
+    data["balance"] -= entry_fee
     data["positions"].append(position)
 
     data["trades"].append({
@@ -423,7 +525,8 @@ def open_position(data, result, config):
         "action": signal,
         "entry_price": price,
         "quantity": quantity,
-        "time": datetime.now(timezone.utc).isoformat(),
+        "entry_fee": round(entry_fee, 4),
+        "time": now(),
         "type": "PAPER"
     })
 
@@ -432,16 +535,17 @@ def open_position(data, result, config):
 
 def run_cycle():
     config = load_config()
-    data = load_data(config)
 
     if config.get("paper_trading_only") is not True:
         raise RuntimeError("PAPER TRADING ONLY MODE REQUIRED")
 
-    print("=" * 45)
-    print("BYBIT CRYPTO FUTURES AI BOT V1.0")
+    data = load_data(config)
+
+    print("=" * 50)
+    print("BYBIT CRYPTO FUTURES AI BOT V2.0")
     print("MODE: PAPER TRADING ONLY")
     print("BALANCE:", round(data["balance"], 2))
-    print("=" * 45)
+    print("=" * 50)
 
     symbols = get_all_symbols()
     tickers = get_tickers()
@@ -462,7 +566,7 @@ def run_cycle():
             candidates.append(symbol)
 
     print("ALL USDT PERPETUAL SYMBOLS:", len(symbols))
-    print("SYMBOLS PASSING TURNOVER FILTER:", len(candidates))
+    print("PASSING TURNOVER FILTER:", len(candidates))
 
     results = []
 
@@ -479,6 +583,7 @@ def run_cycle():
                     "| RSI:", round(result["rsi"], 2),
                     "| H1:", result["h1_trend"],
                     "| M15:", result["m15_trend"],
+                    "| MACD:", round(result["macd_histogram"], 6),
                     "| SIGNAL:", result["signal"]
                 )
 
@@ -486,11 +591,12 @@ def run_cycle():
             requests.RequestException,
             ValueError,
             KeyError,
-            TypeError
+            TypeError,
+            RuntimeError
         ) as error:
             print("DATA ERROR:", symbol, str(error))
 
-        time.sleep(0.12)
+        time.sleep(REQUEST_DELAY)
 
     manage_positions(data, results)
 
@@ -499,13 +605,13 @@ def run_cycle():
 
     save_data(data)
 
-    print("=" * 45)
+    print("=" * 50)
     print("ANALYZED MARKETS:", len(results))
     print("OPEN POSITIONS:", len(data["positions"]))
     print("TOTAL TRADES:", len(data["trades"]))
     print("FINAL BALANCE:", round(data["balance"], 2))
     print("CYCLE COMPLETED")
-    print("=" * 45)
+    print("=" * 50)
 
 
 if __name__ == "__main__":
