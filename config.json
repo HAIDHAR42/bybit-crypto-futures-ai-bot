@@ -19,7 +19,7 @@
   "max_open_positions": 5,
   "stop_loss_atr_multiplier": 1.5,
   "take_profit_atr_multiplier": 3,
-  "minimum_24h_turnover_usd": 1000000,
+  "minimum_24h_turnover_usd": 250000,
   "scan_interval_seconds": 300,
   "market_data_provider": "okx",
   "minimum_score": 70,
