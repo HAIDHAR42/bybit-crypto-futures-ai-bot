@@ -571,6 +571,7 @@ def run_cycle():
             result = analyze_market(symbol, config)
 
             if result:
+                result["turnover_24h_usd"] = turnover
                 results.append(result)
 
                 print(
@@ -622,9 +623,31 @@ def run_cycle():
         "| DAILY LOSS %:", guard["daily_loss_pct"]
     )
 
+    # Rank eligible signals so the bot chooses the strongest setups first,
+    # rather than whichever symbol happened to appear first alphabetically.
+    ranked_entries = sorted(
+        (
+            item for item in results
+            if item.get("signal") in ("BUY", "SELL")
+            and item.get("score", 0) >= config.get("minimum_score", 70)
+        ),
+        key=lambda item: (
+            item.get("score", 0),
+            item.get("turnover_24h_usd", 0)
+        ),
+        reverse=True
+    )
+    print("RANKED ELIGIBLE ENTRIES:", len(ranked_entries))
+    for rank, item in enumerate(ranked_entries[:10], 1):
+        print(
+            "TOP SETUP", rank, item["symbol"],
+            "|", item["signal"], "| SCORE:", item["score"],
+            "| 24H TURNOVER USD:", round(item.get("turnover_24h_usd", 0), 2)
+        )
+
     opened_before = len(data["positions"])
     if not guard["blocked"]:
-        for result in results:
+        for result in ranked_entries:
             open_position(data, result, config)
     else:
         print("Daily loss limit reached; no new paper positions will be opened.")
