@@ -100,10 +100,22 @@ jobs:
             git add -f paper_data.json
             if ! git diff --cached --quiet; then
               git commit -m "Update Bybit paper trading state"
-              # Rebase on any dashboard/code commit that landed during the scan.
-              git fetch origin "${{ github.ref_name }}"
-              git rebase "origin/${{ github.ref_name }}"
-              git push origin HEAD:${{ github.ref_name }}
+              # Retry if another workflow updates the branch between fetch and push.
+              pushed=false
+              for attempt in 1 2 3 4 5; do
+                git fetch origin "${{ github.ref_name }}"
+                git rebase "origin/${{ github.ref_name }}"
+                if git push origin HEAD:${{ github.ref_name }}; then
+                  pushed=true
+                  break
+                fi
+                echo "Push race on attempt ${attempt}; retrying after refresh."
+                sleep 2
+              done
+              if [ "$pushed" != "true" ]; then
+                echo "Unable to save paper state after 5 attempts."
+                exit 1
+              fi
             else
               echo "No paper trading state changes to save."
             fi
