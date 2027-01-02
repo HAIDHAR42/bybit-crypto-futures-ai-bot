@@ -24,5 +24,6 @@
   "market_data_provider": "okx",
   "minimum_score": 70,
   "minimum_risk_reward": 2,
-  "max_position_cash_pct": 20
+  "max_position_cash_pct": 20,
+  "daily_loss_limit_pct": 3
 }
