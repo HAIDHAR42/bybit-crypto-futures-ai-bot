@@ -1,7 +1,7 @@
 import unittest
 
 from agents import (
-    ema, rsi, atr, fair_value_gap, engulfing,
+    ema, rsi, atr, fair_value_gap, engulfing, market_structure,
     liquidity_sweep, market_structure, SizingAgent, OrdersAgent
 )
 
@@ -45,6 +45,16 @@ class AgentMathTests(unittest.TestCase):
         self.assertIsNotNone(plan)
         self.assertLessEqual(plan["notional"], 200.000001)
         self.assertGreaterEqual(plan["risk_reward"], 2)
+
+    def test_market_structure_returns_required_fields(self):
+        candles = []
+        for i in range(80):
+            base = 100 + i * 0.4
+            candles.append(candle(base, base + 2, base - 1, base + 1))
+        structure = market_structure(candles)
+        self.assertIn("trend", structure)
+        self.assertIn("bos", structure)
+        self.assertIn("swing_high", structure)
 
     def test_orders_agent_refuses_non_paper_mode(self):
         with self.assertRaises(RuntimeError):
