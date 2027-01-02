@@ -401,7 +401,8 @@ def analyze_market(symbol, config):
         "atr": research["atr"],
         "h4_trend": research["h4_trend"],
         "h1_trend": research["h1_trend"],
-        "m15_structure": research["structure"],
+        "h1_structure": research["h1_structure"],
+        "m15_structure": research["m15_structure"],
         "liquidity_sweep": research["liquidity_sweep"],
         "order_block": research["order_block"],
         "fvg": research["fvg"],
@@ -469,6 +470,9 @@ def manage_positions(data, results):
 
         price = prices[symbol]
         direction = position["direction"]
+        position["unrealized_pnl"] = round(
+            TradeAgent.unrealized(position, price), 4
+        )
 
         if direction == 1:
             if price <= position["stop_loss"]:
@@ -575,6 +579,7 @@ def run_cycle():
                     "| RSI:", round(result["rsi"], 2),
                     "| H4:", result["h4_trend"],
                     "| H1:", result["h1_trend"],
+                    "| H1 STRUCTURE:", result["h1_structure"]["trend"],
                     "| M15 STRUCTURE:", result["m15_structure"]["trend"],
                     "| M5 CONFIRM:", result["m5_engulfing"],
                     "| MACD:", round(result["macd_histogram"], 6),
