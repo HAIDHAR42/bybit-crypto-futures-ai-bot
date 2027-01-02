@@ -10,7 +10,8 @@
             "stop_loss": 0.21295,
             "take_profit": 0.2224,
             "entry_fee": 0.12,
-            "time": "2027-01-02T11:54:05.324544+00:00"
+            "time": "2027-01-02T11:54:05.324544+00:00",
+            "unrealized_pnl": 1.3882
         },
         {
             "symbol": "BZUSDT",
@@ -21,7 +22,8 @@
             "stop_loss": 98.46535714285714,
             "take_profit": 101.7792857142857,
             "entry_fee": 0.11998559999999998,
-            "time": "2027-01-02T11:54:05.324630+00:00"
+            "time": "2027-01-02T11:54:05.324630+00:00",
+            "unrealized_pnl": 0.6427
         },
         {
             "symbol": "CLUSDT",
@@ -32,7 +34,8 @@
             "stop_loss": 90.16392857142857,
             "take_profit": 93.72214285714286,
             "entry_fee": 0.119971201728,
-            "time": "2027-01-02T11:54:05.324643+00:00"
+            "time": "2027-01-02T11:54:05.324643+00:00",
+            "unrealized_pnl": 0.2846
         },
         {
             "symbol": "GRASSUSDT",
@@ -43,7 +46,8 @@
             "stop_loss": 0.3504607142857143,
             "take_profit": 0.3742785714285714,
             "entry_fee": 0.11995680518379266,
-            "time": "2027-01-02T11:54:05.324668+00:00"
+            "time": "2027-01-02T11:54:05.324668+00:00",
+            "unrealized_pnl": 0.9483
         },
         {
             "symbol": "LIGHTUSDT",
@@ -54,7 +58,8 @@
             "stop_loss": 0.29294642857142855,
             "take_profit": 0.31380714285714284,
             "entry_fee": 0.11994241036717057,
-            "time": "2027-01-02T11:54:05.324690+00:00"
+            "time": "2027-01-02T11:54:05.324690+00:00",
+            "unrealized_pnl": 1.1998
         }
     ],
     "trades": [
@@ -109,6 +114,26 @@
             "type": "PAPER"
         }
     ],
-    "last_update": "2027-01-02T12:02:15.797999+00:00",
-    "market_data_provider": "OKX"
+    "last_update": "2027-01-02T12:11:06.520062+00:00",
+    "market_data_provider": "OKX",
+    "latest_report": {
+        "analyzed_markets": 243,
+        "buy_sell_signals": 1,
+        "new_positions": 0,
+        "open_positions": 5,
+        "closed_trades": 0,
+        "total_trades": 5,
+        "balance": 999.4001,
+        "unrealized_pnl": 4.4636,
+        "market_data_provider": "OKX"
+    },
+    "agent_status": {
+        "Prices": "completed",
+        "Research": "completed",
+        "Signals": "completed",
+        "Sizing": "completed",
+        "Orders": "paper-only",
+        "Trade": "completed",
+        "Reports": "completed"
+    }
 }
