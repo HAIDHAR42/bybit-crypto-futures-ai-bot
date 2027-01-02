@@ -324,6 +324,23 @@ class TradeAgent:
 
 class ReportsAgent:
     name = "Reports"
+
+    @staticmethod
+    def daily_loss_guard(balance, positions, daily_starting_equity, limit_pct):
+        unrealized = sum(
+            (p.get("unrealized_pnl", 0) for p in positions)
+        )
+        equity = balance + unrealized
+        starting = max(float(daily_starting_equity), 0.01)
+        daily_pnl = equity - starting
+        loss_pct = max(0.0, -daily_pnl / starting * 100.0)
+        return {
+            "equity": round(equity, 4),
+            "daily_pnl": round(daily_pnl, 4),
+            "daily_loss_pct": round(loss_pct, 4),
+            "blocked": loss_pct >= float(limit_pct)
+        }
+
     @staticmethod
     def snapshot(data, analyzed, signals, opened):
         return {
