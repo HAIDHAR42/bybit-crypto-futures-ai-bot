@@ -652,6 +652,7 @@ def run_cycle():
         raise RuntimeError("PAPER TRADING ONLY MODE REQUIRED")
 
     data = load_data(config)
+    data.pop("last_error", None)
     data["market_data_provider"] = config_provider().upper()
 
     print("=" * 50)
