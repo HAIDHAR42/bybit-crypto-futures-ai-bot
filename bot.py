@@ -4,6 +4,7 @@ import os
 import time
 import requests
 from datetime import datetime, timezone
+from agents import PricesAgent, ResearchAgent, SignalsAgent, SizingAgent, OrdersAgent, TradeAgent, ReportsAgent
 
 # BYBIT CRYPTO FUTURES AI BOT V2.0
 # PAPER TRADING ONLY - NO REAL ORDERS
@@ -222,7 +223,7 @@ def get_tickers():
 
 def fetch_candles(symbol, interval):
     if config_provider() == "okx":
-        okx_interval = {"60": "1H", "15": "15m"}.get(interval)
+        okx_interval = {"240": "4H", "60": "1H", "15": "15m", "5": "5m"}.get(interval)
         if not okx_interval:
             raise ValueError(f"Unsupported OKX candle interval: {interval}")
         rows = okx_get(
@@ -375,98 +376,39 @@ def calculate_atr(candles, period=14):
 
 
 def analyze_market(symbol, config):
-    h1 = fetch_candles(symbol, "60")
-    m15 = fetch_candles(symbol, "15")
-
-    if len(h1) < 200 or len(m15) < 200:
+    # Prices Agent: obtain completed H4/H1/M15/M5 candles.
+    h4 = PricesAgent.candles(fetch_candles, symbol, "240")
+    h1 = PricesAgent.candles(fetch_candles, symbol, "60")
+    m15 = PricesAgent.candles(fetch_candles, symbol, "15")
+    m5 = PricesAgent.candles(fetch_candles, symbol, "5")
+    if min(len(h4), len(h1), len(m15), len(m5)) < 200:
         return None
 
-    h1_closes = [x["close"] for x in h1]
-    m15_closes = [x["close"] for x in m15]
-
-    fast_h1 = calculate_ema(
-        h1_closes, config["ema_fast"]
-    )
-
-    slow_h1 = calculate_ema(
-        h1_closes, config["ema_slow"]
-    )
-
-    fast_m15 = calculate_ema(
-        m15_closes, config["ema_fast"]
-    )
-
-    slow_m15 = calculate_ema(
-        m15_closes, config["ema_slow"]
-    )
-
-    rsi = calculate_rsi(
-        m15_closes, config["rsi_period"]
-    )
-
-    macd = calculate_macd(m15_closes)
-    atr = calculate_atr(m15)
-
-    if any(x is None for x in (
-        fast_h1, slow_h1,
-        fast_m15, slow_m15,
-        rsi, macd, atr
-    )):
+    # Research Agent: trend, structure, liquidity, OB, FVG, momentum and ATR.
+    research = ResearchAgent.analyze(h4, h1, m15, m5, config)
+    if not research:
         return None
 
-    volume_values = [
-        x["volume"] for x in m15[-21:-1]
-    ]
-
-    if not volume_values:
-        return None
-
-    average_volume = sum(volume_values) / len(volume_values)
-    current_volume = m15[-1]["volume"]
-
-    volume_confirmed = current_volume > average_volume
-
-    bullish = (
-        fast_h1 > slow_h1
-        and fast_m15 > slow_m15
-        and rsi >= config["minimum_rsi_buy"]
-        and macd["histogram"] > 0
-        and volume_confirmed
-    )
-
-    bearish = (
-        fast_h1 < slow_h1
-        and fast_m15 < slow_m15
-        and rsi <= config["maximum_rsi_sell"]
-        and macd["histogram"] < 0
-        and volume_confirmed
-    )
-
-    signal = "HOLD"
-
-    if bullish:
-        signal = "BUY"
-    elif bearish:
-        signal = "SELL"
-
+    # Signals Agent: only confirmed M5 engulfing with aligned higher-timeframe bias.
+    signal, score, reasons = SignalsAgent.decide(research, config)
     return {
         "symbol": symbol,
-        "price": m15[-1]["close"],
-        "rsi": rsi,
-        "macd": macd["macd"],
-        "macd_signal": macd["signal"],
-        "macd_histogram": macd["histogram"],
-        "atr": atr,
-        "h1_trend": (
-            "BULLISH" if fast_h1 > slow_h1
-            else "BEARISH"
-        ),
-        "m15_trend": (
-            "BULLISH" if fast_m15 > slow_m15
-            else "BEARISH"
-        ),
-        "volume_confirmed": volume_confirmed,
+        "price": research["m5_price"],
+        "rsi": research["rsi"],
+        "macd": research["macd"]["line"],
+        "macd_signal": research["macd"]["signal"],
+        "macd_histogram": research["macd"]["histogram"],
+        "atr": research["atr"],
+        "h4_trend": research["h4_trend"],
+        "h1_trend": research["h1_trend"],
+        "m15_structure": research["structure"],
+        "liquidity_sweep": research["liquidity_sweep"],
+        "order_block": research["order_block"],
+        "fvg": research["fvg"],
+        "m5_engulfing": research["m5_engulfing"],
         "signal": signal,
+        "score": score,
+        "reasons": reasons,
         "market_data_provider": config_provider().upper()
     }
 
@@ -558,89 +500,24 @@ def manage_positions(data, results):
 def open_position(data, result, config):
     if config.get("paper_trading_only") is not True:
         raise RuntimeError("REAL TRADING IS DISABLED")
-
-    symbol = result["symbol"]
-
-    if any(
-        p["symbol"] == symbol
-        for p in data["positions"]
-    ):
+    if result.get("score", 0) < config.get("minimum_score", 70):
         return
-
-    if len(data["positions"]) >= config["max_open_positions"]:
+    plan = SizingAgent.plan(data["balance"], {
+        "m5_price": result["price"],
+        "atr": result["atr"]
+    }, result["signal"], config)
+    if not plan:
         return
-
-    signal = result["signal"]
-
-    if signal not in ("BUY", "SELL"):
-        return
-
-    price = result["price"]
-    atr = result["atr"]
-
-    if price <= 0 or atr <= 0:
-        return
-
-    direction = 1 if signal == "BUY" else -1
-
-    sl_distance = (
-        atr * config["stop_loss_atr_multiplier"]
+    opened = OrdersAgent.paper_open(
+        data, result["symbol"], plan, config, config_provider().upper()
     )
-
-    tp_distance = (
-        atr * config["take_profit_atr_multiplier"]
-    )
-
-    risk_amount = (
-        data["balance"]
-        * config["risk_per_trade_pct"] / 100
-    )
-
-    quantity = risk_amount / sl_distance
-
-    # Maximum 20% notional per position
-    max_notional = data["balance"] * 0.20
-    quantity = min(quantity, max_notional / price)
-
-    if direction == 1:
-        stop_loss = price - sl_distance
-        take_profit = price + tp_distance
-    else:
-        stop_loss = price + sl_distance
-        take_profit = price - tp_distance
-
-    entry_fee = price * quantity * FEE_RATE
-
-    if entry_fee >= data["balance"]:
-        return
-
-    position = {
-        "symbol": symbol,
-        "market_data_provider": result.get("market_data_provider", config_provider().upper()),
-        "direction": direction,
-        "entry_price": price,
-        "quantity": quantity,
-        "stop_loss": stop_loss,
-        "take_profit": take_profit,
-        "entry_fee": entry_fee,
-        "time": now()
-    }
-
-    data["balance"] -= entry_fee
-    data["positions"].append(position)
-
-    data["trades"].append({
-        "symbol": symbol,
-        "market_data_provider": result.get("market_data_provider", config_provider().upper()),
-        "action": signal,
-        "entry_price": price,
-        "quantity": quantity,
-        "entry_fee": round(entry_fee, 4),
-        "time": now(),
-        "type": "PAPER"
-    })
-
-    print("PAPER TRADE OPENED:", symbol, signal)
+    if opened:
+        print(
+            "PAPER TRADE OPENED:", result["symbol"], result["signal"],
+            "| SCORE:", result["score"],
+            "| R:R:", round(plan["risk_reward"], 2),
+            "| RISK USD:", round(plan["risk_cash"], 2)
+        )
 
 
 def run_cycle():
@@ -696,8 +573,10 @@ def run_cycle():
                     f"[{index}/{len(candidates)}]",
                     symbol,
                     "| RSI:", round(result["rsi"], 2),
+                    "| H4:", result["h4_trend"],
                     "| H1:", result["h1_trend"],
-                    "| M15:", result["m15_trend"],
+                    "| M15 STRUCTURE:", result["m15_structure"]["trend"],
+                    "| M5 CONFIRM:", result["m5_engulfing"],
                     "| MACD:", round(result["macd_histogram"], 6),
                     "| SIGNAL:", result["signal"]
                 )
@@ -715,13 +594,30 @@ def run_cycle():
 
     manage_positions(data, results)
 
+    opened_before = len(data["positions"])
     for result in results:
         open_position(data, result, config)
+    opened_count = len(data["positions"]) - opened_before
+
+    report = ReportsAgent.snapshot(
+        data, len(results),
+        sum(1 for item in results if item["signal"] in ("BUY", "SELL")),
+        opened_count
+    )
+    data["latest_report"] = report
+    data["agent_status"] = {
+        "Prices": "completed", "Research": "completed",
+        "Signals": "completed", "Sizing": "completed",
+        "Orders": "paper-only", "Trade": "completed", "Reports": "completed"
+    }
 
     save_data(data)
 
     print("=" * 50)
+    print("SEVEN AGENTS: Prices | Research | Signals | Sizing | Orders | Trade | Reports")
     print("ANALYZED MARKETS:", len(results))
+    print("CONFIRMED SIGNALS:", report["buy_sell_signals"])
+    print("NEW PAPER POSITIONS:", report["new_positions"])
     print("OPEN POSITIONS:", len(data["positions"]))
     print("TOTAL TRADES:", len(data["trades"]))
     print("FINAL BALANCE:", round(data["balance"], 2))
