@@ -33,18 +33,22 @@ class AgentMathTests(unittest.TestCase):
         candles = [candle(11, 11.2, 9.5, 10), candle(9.8, 12, 9.7, 11.5)]
         self.assertEqual(engulfing(candles), "BULLISH")
 
-    def test_sizing_respects_notional_cap_and_two_to_one_rr(self):
+    def test_sizing_uses_fixed_dollar_targets_and_notional_cap(self):
         config = {
-            "risk_per_trade_pct": 1,
-            "stop_loss_atr_multiplier": 1.5,
-            "take_profit_atr_multiplier": 3,
-            "max_position_cash_pct": 20,
-            "minimum_risk_reward": 2
+            "max_position_cash_pct": 2,
+            "stop_loss_usd": 3,
+            "take_profit_usd": 10
         }
         plan = SizingAgent.plan(1000, {"m5_price": 100, "atr": 2}, "BUY", config)
         self.assertIsNotNone(plan)
-        self.assertLessEqual(plan["notional"], 200.000001)
-        self.assertGreaterEqual(plan["risk_reward"], 2)
+        self.assertAlmostEqual(plan["notional"], 20.0)
+        self.assertAlmostEqual(
+            (plan["entry_price"] - plan["stop_loss"]) * plan["quantity"], 3.0
+        )
+        self.assertAlmostEqual(
+            (plan["take_profit"] - plan["entry_price"]) * plan["quantity"], 10.0
+        )
+        self.assertAlmostEqual(plan["risk_reward"], 10 / 3)
 
     def test_market_structure_returns_required_fields(self):
         candles = []
