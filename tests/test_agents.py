@@ -33,20 +33,20 @@ class AgentMathTests(unittest.TestCase):
         candles = [candle(11, 11.2, 9.5, 10), candle(9.8, 12, 9.7, 11.5)]
         self.assertEqual(engulfing(candles), "BULLISH")
 
-    def test_sizing_uses_fixed_dollar_targets_and_notional_cap(self):
+    def test_sizing_uses_percentage_targets_and_notional_cap(self):
         config = {
             "max_position_cash_pct": 2,
-            "stop_loss_usd": 3,
-            "take_profit_usd": 10
+            "stop_loss_pct": 3,
+            "take_profit_pct": 10
         }
         plan = SizingAgent.plan(1000, {"m5_price": 100, "atr": 2}, "BUY", config)
         self.assertIsNotNone(plan)
         self.assertAlmostEqual(plan["notional"], 20.0)
         self.assertAlmostEqual(
-            (plan["entry_price"] - plan["stop_loss"]) * plan["quantity"], 3.0
+            (plan["entry_price"] - plan["stop_loss"]) / plan["entry_price"] * 100, 3.0
         )
         self.assertAlmostEqual(
-            (plan["take_profit"] - plan["entry_price"]) * plan["quantity"], 10.0
+            (plan["take_profit"] - plan["entry_price"]) / plan["entry_price"] * 100, 10.0
         )
         self.assertAlmostEqual(plan["risk_reward"], 10 / 3)
 
