@@ -1,7 +1,115 @@
 {
-    "balance": 1000.0,
-    "positions": [],
-    "trades": [],
-    "last_update": "2027-01-02T11:43:40.548389+00:00",
-    "last_error": "All official Bybit API hosts failed. Last error: Bybit access blocked by upstream network policy (HTTP 403) at https://api.bytick.com"
+    "balance": 999.400143982721,
+    "positions": [
+        {
+            "symbol": "ARXUSDT",
+            "market_data_provider": "OKX",
+            "direction": 1,
+            "entry_price": 0.2161,
+            "quantity": 925.4974548819991,
+            "stop_loss": 0.21295,
+            "take_profit": 0.2224,
+            "entry_fee": 0.12,
+            "time": "2027-01-02T11:54:05.324544+00:00"
+        },
+        {
+            "symbol": "BZUSDT",
+            "market_data_provider": "OKX",
+            "direction": 1,
+            "entry_price": 99.57,
+            "quantity": 2.0083961032439492,
+            "stop_loss": 98.46535714285714,
+            "take_profit": 101.7792857142857,
+            "entry_fee": 0.11998559999999998,
+            "time": "2027-01-02T11:54:05.324630+00:00"
+        },
+        {
+            "symbol": "CLUSDT",
+            "market_data_provider": "OKX",
+            "direction": 1,
+            "entry_price": 91.35,
+            "quantity": 2.188856079693487,
+            "stop_loss": 90.16392857142857,
+            "take_profit": 93.72214285714286,
+            "entry_fee": 0.119971201728,
+            "time": "2027-01-02T11:54:05.324643+00:00"
+        },
+        {
+            "symbol": "GRASSUSDT",
+            "market_data_provider": "OKX",
+            "direction": 1,
+            "entry_price": 0.3584,
+            "quantity": 557.8348455347501,
+            "stop_loss": 0.3504607142857143,
+            "take_profit": 0.3742785714285714,
+            "entry_fee": 0.11995680518379266,
+            "time": "2027-01-02T11:54:05.324668+00:00"
+        },
+        {
+            "symbol": "LIGHTUSDT",
+            "market_data_provider": "OKX",
+            "direction": 1,
+            "entry_price": 0.2999,
+            "quantity": 666.5689139000254,
+            "stop_loss": 0.29294642857142855,
+            "take_profit": 0.31380714285714284,
+            "entry_fee": 0.11994241036717057,
+            "time": "2027-01-02T11:54:05.324690+00:00"
+        }
+    ],
+    "trades": [
+        {
+            "symbol": "ARXUSDT",
+            "market_data_provider": "OKX",
+            "action": "BUY",
+            "entry_price": 0.2161,
+            "quantity": 925.4974548819991,
+            "entry_fee": 0.12,
+            "time": "2027-01-02T11:54:05.324586+00:00",
+            "type": "PAPER"
+        },
+        {
+            "symbol": "BZUSDT",
+            "market_data_provider": "OKX",
+            "action": "BUY",
+            "entry_price": 99.57,
+            "quantity": 2.0083961032439492,
+            "entry_fee": 0.12,
+            "time": "2027-01-02T11:54:05.324633+00:00",
+            "type": "PAPER"
+        },
+        {
+            "symbol": "CLUSDT",
+            "market_data_provider": "OKX",
+            "action": "BUY",
+            "entry_price": 91.35,
+            "quantity": 2.188856079693487,
+            "entry_fee": 0.12,
+            "time": "2027-01-02T11:54:05.324646+00:00",
+            "type": "PAPER"
+        },
+        {
+            "symbol": "GRASSUSDT",
+            "market_data_provider": "OKX",
+            "action": "BUY",
+            "entry_price": 0.3584,
+            "quantity": 557.8348455347501,
+            "entry_fee": 0.12,
+            "time": "2027-01-02T11:54:05.324671+00:00",
+            "type": "PAPER"
+        },
+        {
+            "symbol": "LIGHTUSDT",
+            "market_data_provider": "OKX",
+            "action": "BUY",
+            "entry_price": 0.2999,
+            "quantity": 666.5689139000254,
+            "entry_fee": 0.1199,
+            "time": "2027-01-02T11:54:05.324693+00:00",
+            "type": "PAPER"
+        }
+    ],
+    "last_update": "2027-01-02T11:54:05.324759+00:00",
+    "last_error": "All official Bybit API hosts failed. Last error: Bybit access blocked by upstream network policy (HTTP 403) at https://api.bytick.com",
+    "market_data_provider": "OKX"
 }
