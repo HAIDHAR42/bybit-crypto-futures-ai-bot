@@ -25,5 +25,7 @@
   "minimum_score": 70,
   "minimum_risk_reward": 2,
   "max_position_cash_pct": 2,
-  "daily_loss_limit_pct": 3
+  "daily_loss_limit_pct": 3,
+  "stop_loss_usd": 3,
+  "take_profit_usd": 10
 }
