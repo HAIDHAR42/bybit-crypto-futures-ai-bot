@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 CONFIG_FILE = "config.json"
 DATA_FILE = "paper_data.json"
 
-BASE_URL = "https://api.bytick.com"
+BASE_URLS = ("https://api.bybit.com", "https://api.bytick.com")
 FEE_RATE = 0.0006
 MAX_RETRIES = 3
 REQUEST_DELAY = 0.15
@@ -62,34 +62,46 @@ def save_data(data):
 
 
 def api_get(endpoint, params):
-    for attempt in range(MAX_RETRIES):
-        try:
-            response = SESSION.get(
-                BASE_URL + endpoint,
-                params=params,
-                timeout=25
-            )
+    last_error = None
 
-            response.raise_for_status()
-            result = response.json()
+    for base_url in BASE_URLS:
+        for attempt in range(MAX_RETRIES):
+            try:
+                response = SESSION.get(
+                    base_url + endpoint,
+                    params=params,
+                    timeout=25
+                )
 
-            if result.get("retCode") == 0:
-                return result.get("result", {})
+                # Try the documented alternate Bybit hostname if this one
+                # is unavailable from the current runner network.
+                if response.status_code == 403:
+                    last_error = RuntimeError(
+                        f"Bybit access blocked by upstream network policy (HTTP 403) at {base_url}"
+                    )
+                    break
 
-            if result.get("retCode") in (10006, 10018):
-                time.sleep(2 + attempt * 2)
-                continue
+                response.raise_for_status()
+                result = response.json()
 
-            raise ValueError(
-                result.get("retMsg", "Bybit API error")
-            )
+                if result.get("retCode") == 0:
+                    return result.get("result", {})
 
-        except requests.RequestException:
-            if attempt == MAX_RETRIES - 1:
-                raise
-            time.sleep(2 + attempt)
+                if result.get("retCode") in (10006, 10018):
+                    time.sleep(2 + attempt * 2)
+                    continue
 
-    raise RuntimeError("Bybit API request failed")
+                raise ValueError(result.get("retMsg", "Bybit API error"))
+
+            except requests.RequestException as error:
+                last_error = error
+                if attempt == MAX_RETRIES - 1:
+                    break
+                time.sleep(2 + attempt)
+
+    raise RuntimeError(
+        f"All official Bybit API hosts failed. Last error: {last_error}"
+    )
 
 
 def get_all_symbols():
@@ -615,5 +627,17 @@ def run_cycle():
 
 
 if __name__ == "__main__":
-    run_cycle()
-    
+    try:
+        run_cycle()
+    except Exception as error:
+        # Preserve a truthful state snapshot even when market data is blocked.
+        try:
+            config = load_config()
+            data = load_data(config)
+            data["last_error"] = str(error)[:1000]
+            save_data(data)
+        except Exception as save_error:
+            print("STATE SAVE ERROR:", str(save_error))
+        print("BOT CYCLE FAILED:", str(error))
+        raise
+
