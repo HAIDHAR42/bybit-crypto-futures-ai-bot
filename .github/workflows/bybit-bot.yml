@@ -40,7 +40,9 @@ jobs:
           with open("config.json", encoding="utf-8") as f:
               config = json.load(f)
           assert config.get("paper_trading_only") is True, "Paper-only safety must remain enabled"
+          assert config.get("market_data_provider") in ("bybit", "okx"), "Unsupported market data provider"
           print("Configuration valid; PAPER TRADING ONLY confirmed.")
+          print("Market data provider:", config["market_data_provider"])
           PY
 
       - name: Run paper trading bot
