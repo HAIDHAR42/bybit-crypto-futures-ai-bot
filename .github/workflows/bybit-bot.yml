@@ -100,6 +100,9 @@ jobs:
             git add -f paper_data.json
             if ! git diff --cached --quiet; then
               git commit -m "Update Bybit paper trading state"
+              # Rebase on any dashboard/code commit that landed during the scan.
+              git fetch origin "${{ github.ref_name }}"
+              git rebase "origin/${{ github.ref_name }}"
               git push origin HEAD:${{ github.ref_name }}
             else
               echo "No paper trading state changes to save."
