@@ -11,7 +11,7 @@
             "take_profit": 101.7792857142857,
             "entry_fee": 0.11998559999999998,
             "time": "2027-01-02T11:54:05.324630+00:00",
-            "unrealized_pnl": -0.5824
+            "unrealized_pnl": -0.6226
         },
         {
             "symbol": "CLUSDT",
@@ -35,7 +35,7 @@
             "take_profit": 0.3742785714285714,
             "entry_fee": 0.11995680518379266,
             "time": "2027-01-02T11:54:05.324668+00:00",
-            "unrealized_pnl": 2.0082
+            "unrealized_pnl": 5.7457
         },
         {
             "symbol": "TRUMPUSDT",
@@ -49,7 +49,7 @@
             "risk_cash": 10.003550836235949,
             "risk_reward": 2.0,
             "time": "2027-01-02T16:40:01.239427+00:00",
-            "unrealized_pnl": 1.047
+            "unrealized_pnl": -0.9274
         },
         {
             "symbol": "CXMTUSDT",
@@ -63,7 +63,7 @@
             "risk_cash": 10.0023504101356,
             "risk_reward": 2.0,
             "time": "2027-01-02T16:40:01.239487+00:00",
-            "unrealized_pnl": 0.2275
+            "unrealized_pnl": -0.3792
         }
     ],
     "trades": [
@@ -168,7 +168,7 @@
             "time": "2027-01-02T16:40:01.239487+00:00"
         }
     ],
-    "last_update": "2027-01-02T17:03:07.853897+00:00",
+    "last_update": "2027-01-02T17:26:06.290420+00:00",
     "market_data_provider": "OKX",
     "latest_report": {
         "analyzed_markets": 355,
@@ -178,7 +178,7 @@
         "closed_trades": 2,
         "total_trades": 9,
         "balance": 1000.115,
-        "unrealized_pnl": 0.9492,
+        "unrealized_pnl": 2.0654,
         "market_data_provider": "OKX"
     },
     "agent_status": {
@@ -193,9 +193,9 @@
     "daily_guard_date": "2027-01-02",
     "daily_starting_equity": 1007.065143982721,
     "daily_guard": {
-        "equity": 1001.0642,
-        "daily_pnl": -6.0009,
-        "daily_loss_pct": 0.5959,
+        "equity": 1002.1804,
+        "daily_pnl": -4.8847,
+        "daily_loss_pct": 0.485,
         "blocked": false
     }
 }
