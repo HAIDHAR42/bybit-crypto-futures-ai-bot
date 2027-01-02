@@ -11,7 +11,7 @@
             "take_profit": 0.3742785714285714,
             "entry_fee": 0.11995680518379266,
             "time": "2027-01-02T11:54:05.324668+00:00",
-            "unrealized_pnl": 5.8015
+            "unrealized_pnl": 6.4151
         },
         {
             "symbol": "2ZUSDT",
@@ -25,7 +25,7 @@
             "risk_cash": 0.39802529790392377,
             "risk_reward": 3.0,
             "time": "2027-01-02T17:52:06.321622+00:00",
-            "unrealized_pnl": -0.069
+            "unrealized_pnl": -0.0862
         }
     ],
     "trades": [
@@ -197,17 +197,17 @@
             "type": "PAPER"
         }
     ],
-    "last_update": "2027-01-02T18:53:09.638316+00:00",
+    "last_update": "2027-01-02T18:59:43.873215+00:00",
     "market_data_provider": "OKX",
     "latest_report": {
-        "analyzed_markets": 357,
+        "analyzed_markets": 353,
         "buy_sell_signals": 0,
         "new_positions": 0,
         "open_positions": 2,
         "closed_trades": 6,
         "total_trades": 14,
         "balance": 991.1501,
-        "unrealized_pnl": 5.7325,
+        "unrealized_pnl": 6.3289,
         "market_data_provider": "OKX"
     },
     "agent_status": {
@@ -222,44 +222,44 @@
     "daily_guard_date": "2027-01-02",
     "daily_starting_equity": 1007.065143982721,
     "daily_guard": {
-        "equity": 996.8826,
-        "daily_pnl": -10.1825,
-        "daily_loss_pct": 1.0111,
+        "equity": 997.479,
+        "daily_pnl": -9.5861,
+        "daily_loss_pct": 0.9519,
         "blocked": false
     },
     "scanner_results": [
         {
             "symbol": "0GUSDT",
-            "price": 0.06182,
+            "price": 0.06179,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 63.63984021251893,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:47:28.011704+00:00"
+            "time": "2027-01-02T18:55:38.783697+00:00"
         },
         {
             "symbol": "1INCHUSDT",
-            "price": 0.04767,
+            "price": 0.04768,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 58.59104577143013,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:47:28.953433+00:00"
+            "time": "2027-01-02T18:55:39.457838+00:00"
         },
         {
             "symbol": "2ZUSDT",
-            "price": 0.01158,
+            "price": 0.01159,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 43.37588395692034,
-            "reason": "RSI bearish; bearish BOS/CHOCH",
-            "time": "2027-01-02T18:47:29.894075+00:00"
+            "reason": "RSI bearish; bearish BOS/CHOCH; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:55:40.143545+00:00"
         },
         {
             "symbol": "AAOIUSDT",
@@ -270,18 +270,18 @@
             "h1_trend": "BEARISH",
             "rsi": 56.91390569245309,
             "reason": "bearish BOS/CHOCH",
-            "time": "2027-01-02T18:47:30.999814+00:00"
+            "time": "2027-01-02T18:55:40.798486+00:00"
         },
         {
             "symbol": "AAPLUSDT",
-            "price": 335.13,
+            "price": 334.9,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 59.243412889215186,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:47:32.032786+00:00"
+            "time": "2027-01-02T18:55:41.457517+00:00"
         },
         {
             "symbol": "AAVEUSDT",
@@ -292,359 +292,359 @@
             "h1_trend": "BEARISH",
             "rsi": 60.08850917317934,
             "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:47:32.990822+00:00"
+            "time": "2027-01-02T18:55:42.162763+00:00"
         },
         {
             "symbol": "ACTUSDT",
-            "price": 0.006767,
+            "price": 0.006778,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 57.22781231921027,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:47:33.921154+00:00"
+            "reason": "entry confirmation incomplete",
+            "time": "2027-01-02T18:55:42.839292+00:00"
         },
         {
             "symbol": "ACUUSDT",
-            "price": 0.10449,
+            "price": 0.1044,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 51.27162592651815,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:47:34.838260+00:00"
+            "time": "2027-01-02T18:55:43.511120+00:00"
         },
         {
             "symbol": "ADAUSDT",
-            "price": 0.1198,
+            "price": 0.1195,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 61.87674317735701,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:47:35.783197+00:00"
+            "time": "2027-01-02T18:55:44.224517+00:00"
         },
         {
             "symbol": "AEONUSDT",
-            "price": 0.01228,
+            "price": 0.01229,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 54.994258467870495,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:47:36.703745+00:00"
+            "reason": "price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:55:44.900912+00:00"
         },
         {
             "symbol": "AEROUSDT",
-            "price": 0.3677,
+            "price": 0.3675,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 54.79589563252624,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:47:37.672697+00:00"
+            "time": "2027-01-02T18:55:45.579790+00:00"
         },
         {
             "symbol": "AEVOUSDT",
-            "price": 0.0136,
+            "price": 0.01362,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 59.65234176684126,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:47:38.650343+00:00"
+            "reason": "price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:55:46.403834+00:00"
         },
         {
             "symbol": "AGLDUSDT",
-            "price": 0.09873,
+            "price": 0.09884,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 63.06918838210087,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:47:39.588453+00:00"
+            "reason": "entry confirmation incomplete",
+            "time": "2027-01-02T18:55:47.072718+00:00"
         },
         {
             "symbol": "AIUSDT",
-            "price": 0.01084,
+            "price": 0.01085,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 67.10810297718375,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:47:40.562020+00:00"
+            "time": "2027-01-02T18:55:47.737393+00:00"
         },
         {
             "symbol": "AIXBTUSDT",
-            "price": 0.01003,
+            "price": 0.01004,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 56.265363709007936,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:47:41.472732+00:00"
+            "reason": "entry confirmation incomplete",
+            "time": "2027-01-02T18:55:48.475200+00:00"
         },
         {
             "symbol": "AKEUSDT",
-            "price": 0.0003288,
+            "price": 0.0003276,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 58.32324747813218,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:47:42.392115+00:00"
+            "time": "2027-01-02T18:55:49.133108+00:00"
         },
         {
             "symbol": "ALGOUSDT",
-            "price": 0.10571,
+            "price": 0.10584,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 55.04463075073609,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:47:43.310307+00:00"
+            "time": "2027-01-02T18:55:49.793076+00:00"
         },
         {
             "symbol": "ALLOUSDT",
-            "price": 0.16066,
+            "price": 0.16057,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 48.21757879977731,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:47:44.426310+00:00"
+            "time": "2027-01-02T18:55:50.496143+00:00"
         },
         {
             "symbol": "AMATUSDT",
-            "price": 275.6,
+            "price": 275.62,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 48.420957428517056,
-            "reason": "M15 volume expansion; bearish BOS/CHOCH; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:47:45.471097+00:00"
+            "reason": "M15 volume expansion; bearish BOS/CHOCH",
+            "time": "2027-01-02T18:55:51.167892+00:00"
         },
         {
             "symbol": "AMDUSDT",
-            "price": 450.19,
+            "price": 450.26,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 53.94846445262636,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:47:46.413950+00:00"
+            "time": "2027-01-02T18:55:51.877546+00:00"
         },
         {
             "symbol": "AMZNUSDT",
-            "price": 264.95,
+            "price": 264.93,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 60.8775299494587,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:47:47.339303+00:00"
+            "time": "2027-01-02T18:55:52.562534+00:00"
         },
         {
             "symbol": "ANTHROPICUSDT",
-            "price": 140.91,
+            "price": 140.83,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 55.27961623860539,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:47:49.220330+00:00"
+            "time": "2027-01-02T18:55:53.991023+00:00"
         },
         {
             "symbol": "APEUSDT",
-            "price": 0.04378,
+            "price": 0.04368,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 52.28237984371911,
             "reason": "bearish BOS/CHOCH",
-            "time": "2027-01-02T18:47:51.061734+00:00"
+            "time": "2027-01-02T18:55:55.326608+00:00"
         },
         {
             "symbol": "API3USDT",
-            "price": 0.1309,
+            "price": 0.131,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 55.221581639620545,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:47:51.982451+00:00"
+            "time": "2027-01-02T18:55:55.983914+00:00"
         },
         {
             "symbol": "APRUSDT",
-            "price": 0.02025,
+            "price": 0.02038,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 56.128418690775,
-            "reason": "buy-side liquidity swept; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:47:52.929433+00:00"
+            "reason": "buy-side liquidity swept",
+            "time": "2027-01-02T18:55:56.660382+00:00"
         },
         {
             "symbol": "APTUSDT",
-            "price": 0.3027,
+            "price": 0.3029,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 57.49280814004204,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:47:53.844681+00:00"
+            "time": "2027-01-02T18:55:57.313305+00:00"
         },
         {
             "symbol": "ARBUSDT",
-            "price": 0.08882,
+            "price": 0.08881,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 64.24592715212339,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:47:54.838713+00:00"
+            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:55:57.977181+00:00"
         },
         {
             "symbol": "ARKMUSDT",
-            "price": 0.05606,
+            "price": 0.0561,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 62.60821158097863,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:47:55.885822+00:00"
+            "reason": "price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:55:58.656567+00:00"
         },
         {
             "symbol": "ARMUSDT",
-            "price": 164.84,
+            "price": 164.91,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 53.02583881037043,
-            "reason": "bearish BOS/CHOCH; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:47:56.904122+00:00"
+            "reason": "bearish BOS/CHOCH",
+            "time": "2027-01-02T18:55:59.365461+00:00"
         },
         {
             "symbol": "ARUSDT",
-            "price": 1.932,
+            "price": 1.938,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 54.483489826675964,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:47:57.834350+00:00"
+            "reason": "price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:56:00.032783+00:00"
         },
         {
             "symbol": "ARXUSDT",
-            "price": 0.2295,
+            "price": 0.2292,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 62.614574142090504,
             "reason": "RSI bullish; MACD momentum positive; bullish BOS/CHOCH",
-            "time": "2027-01-02T18:47:58.788503+00:00"
+            "time": "2027-01-02T18:56:00.717993+00:00"
         },
         {
             "symbol": "ASTERUSDT",
-            "price": 0.3923,
+            "price": 0.3929,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 69.21275284215577,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:47:59.735354+00:00"
+            "time": "2027-01-02T18:56:01.378279+00:00"
         },
         {
             "symbol": "ATHUSDT",
-            "price": 0.002772,
+            "price": 0.002754,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 68.59731924906049,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:48:00.714666+00:00"
+            "time": "2027-01-02T18:56:02.039346+00:00"
         },
         {
             "symbol": "ATOMUSDT",
-            "price": 0.9177,
+            "price": 0.9244,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 67.05309086731984,
-            "reason": "M5 bearish engulfing; M15 volume expansion; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:01.685319+00:00"
+            "reason": "M15 volume expansion",
+            "time": "2027-01-02T18:56:02.714717+00:00"
         },
         {
             "symbol": "ATUSDT",
-            "price": 0.04317,
+            "price": 0.04321,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 53.64783683554862,
-            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:02.654558+00:00"
+            "reason": "price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:56:03.384603+00:00"
         },
         {
             "symbol": "AUCTIONUSDT",
-            "price": 1.889,
+            "price": 1.888,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 60.66159636411298,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:03.631817+00:00"
+            "time": "2027-01-02T18:56:04.058644+00:00"
         },
         {
             "symbol": "AVAXUSDT",
-            "price": 5.365,
+            "price": 5.348,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 68.21351057315205,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:04.535942+00:00"
+            "time": "2027-01-02T18:56:04.726091+00:00"
         },
         {
             "symbol": "AVGOUSDT",
-            "price": 376.77,
+            "price": 376.61,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 49.269136262709345,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:48:05.458175+00:00"
+            "time": "2027-01-02T18:56:05.403824+00:00"
         },
         {
             "symbol": "AVNTUSDT",
@@ -655,359 +655,359 @@
             "h1_trend": "BEARISH",
             "rsi": 54.311590245071194,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:48:06.373668+00:00"
+            "time": "2027-01-02T18:56:06.076368+00:00"
         },
         {
             "symbol": "AXISUSDT",
-            "price": 0.0673,
+            "price": 0.06732,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 55.705821735050044,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:48:07.300284+00:00"
+            "time": "2027-01-02T18:56:06.751203+00:00"
         },
         {
             "symbol": "AXSUSDT",
-            "price": 0.502,
+            "price": 0.5019,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 57.72850062152509,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:08.235975+00:00"
+            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:56:07.423930+00:00"
         },
         {
             "symbol": "AXTIUSDT",
-            "price": 29.9,
+            "price": 29.91,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 60.826632199383496,
             "reason": "bearish BOS/CHOCH",
-            "time": "2027-01-02T18:48:09.156640+00:00"
+            "time": "2027-01-02T18:56:08.177348+00:00"
         },
         {
             "symbol": "AZTECUSDT",
-            "price": 0.007794,
+            "price": 0.007788,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 61.21644582464248,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:48:10.082957+00:00"
+            "time": "2027-01-02T18:56:08.861139+00:00"
         },
         {
             "symbol": "BABYUSDT",
-            "price": 0.004621,
+            "price": 0.004607,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 58.50000044649248,
             "reason": "buy-side liquidity swept; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:11.091030+00:00"
+            "time": "2027-01-02T18:56:09.535695+00:00"
         },
         {
             "symbol": "BANDUSDT",
-            "price": 0.1178,
+            "price": 0.1176,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 50.365069308510904,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:12.021723+00:00"
+            "time": "2027-01-02T18:56:10.203535+00:00"
         },
         {
             "symbol": "BARDUSDT",
-            "price": 0.09269,
+            "price": 0.09248,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 60.11926653716583,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:48:12.937125+00:00"
+            "time": "2027-01-02T18:56:10.866909+00:00"
         },
         {
             "symbol": "BASEDUSDT",
-            "price": 0.0513,
+            "price": 0.05126,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 61.057536874820556,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:48:13.905912+00:00"
+            "time": "2027-01-02T18:56:11.594193+00:00"
         },
         {
             "symbol": "BATUSDT",
-            "price": 0.05968,
+            "price": 0.05966,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 57.30885346647991,
             "reason": "bearish BOS/CHOCH",
-            "time": "2027-01-02T18:48:14.864813+00:00"
+            "time": "2027-01-02T18:56:12.270170+00:00"
         },
         {
             "symbol": "BCHUSDT",
-            "price": 178.73,
+            "price": 178.69,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 62.042975715930616,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:15.795722+00:00"
+            "reason": "M5 bearish engulfing",
+            "time": "2027-01-02T18:56:12.939004+00:00"
         },
         {
             "symbol": "BEATUSDT",
-            "price": 0.0457,
+            "price": 0.04595,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 50.421706419432525,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:48:16.716526+00:00"
+            "time": "2027-01-02T18:56:13.603660+00:00"
         },
         {
             "symbol": "BERAUSDT",
-            "price": 0.06355,
+            "price": 0.06357,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 66.45244633350586,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:17.666935+00:00"
+            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:56:14.318448+00:00"
         },
         {
             "symbol": "BEUSDT",
-            "price": 192.73,
+            "price": 192.93,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 44.79470861435697,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:48:18.617062+00:00"
+            "time": "2027-01-02T18:56:15.035560+00:00"
         },
         {
             "symbol": "BICOUSDT",
-            "price": 0.010575,
+            "price": 0.0105,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 73.56784167873303,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:48:19.568863+00:00"
+            "time": "2027-01-02T18:56:15.695181+00:00"
         },
         {
             "symbol": "BIGTIMEUSDT",
-            "price": 0.003998,
+            "price": 0.003995,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 53.0102818332562,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:48:20.640488+00:00"
+            "reason": "M5 bearish engulfing",
+            "time": "2027-01-02T18:56:16.364852+00:00"
         },
         {
             "symbol": "BILLUSDT",
-            "price": 0.003022,
+            "price": 0.003027,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 57.84752125937198,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:48:21.568092+00:00"
+            "time": "2027-01-02T18:56:17.060665+00:00"
         },
         {
             "symbol": "BIOUSDT",
-            "price": 0.01286,
+            "price": 0.01285,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 65.61159102436963,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:48:22.511758+00:00"
+            "time": "2027-01-02T18:56:17.735260+00:00"
         },
         {
             "symbol": "BLENDUSDT",
-            "price": 0.03431,
+            "price": 0.03437,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 47.640996731291004,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:48:23.490512+00:00"
+            "reason": "price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:56:18.400943+00:00"
         },
         {
             "symbol": "BLURUSDT",
-            "price": 0.002517,
+            "price": 0.002521,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 54.08110990333719,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:24.495021+00:00"
+            "time": "2027-01-02T18:56:19.064548+00:00"
         },
         {
             "symbol": "BMNRUSDT",
-            "price": 12.03,
+            "price": 12.0,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 56.51205227337266,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:48:25.432733+00:00"
+            "time": "2027-01-02T18:56:19.791017+00:00"
         },
         {
             "symbol": "BNBUSDT",
-            "price": 450.24,
+            "price": 450.11,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 62.951027054445575,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:26.348963+00:00"
+            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:56:20.449029+00:00"
         },
         {
             "symbol": "BOMEUSDT",
-            "price": 0.0004135,
+            "price": 0.0004133,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 64.89891013175063,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:27.278501+00:00"
+            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:56:21.129285+00:00"
         },
         {
             "symbol": "BONKUSDT",
-            "price": 1.814e-06,
+            "price": 1.82e-06,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 66.49213761099615,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:28.199361+00:00"
+            "time": "2027-01-02T18:56:21.790769+00:00"
         },
         {
             "symbol": "BREVUSDT",
-            "price": 0.06082,
+            "price": 0.06086,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 52.53544050665448,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:48:29.143029+00:00"
+            "time": "2027-01-02T18:56:22.461061+00:00"
         },
         {
             "symbol": "BSBUSDT",
-            "price": 0.05658,
+            "price": 0.0568,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 58.87655078905025,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:30.128795+00:00"
+            "time": "2027-01-02T18:56:23.124707+00:00"
         },
         {
             "symbol": "BTCUSDT",
-            "price": 47437.6,
+            "price": 47432.5,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 63.51107790870387,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:31.083270+00:00"
+            "time": "2027-01-02T18:56:23.788170+00:00"
         },
         {
             "symbol": "BTWUSDT",
-            "price": 0.2573,
+            "price": 0.2579,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 61.34426176272761,
             "reason": "M15 volume expansion",
-            "time": "2027-01-02T18:48:32.002004+00:00"
+            "time": "2027-01-02T18:56:24.450918+00:00"
         },
         {
             "symbol": "BWETUSDT",
-            "price": 884.87,
+            "price": 879.06,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 49.70090991904333,
             "reason": "bullish BOS/CHOCH",
-            "time": "2027-01-02T18:48:33.183227+00:00"
+            "time": "2027-01-02T18:56:25.123722+00:00"
         },
         {
             "symbol": "BXUSDT",
-            "price": 109.92,
+            "price": 109.79,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 51.19825664333806,
-            "reason": "bearish BOS/CHOCH; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:34.144759+00:00"
+            "reason": "bearish BOS/CHOCH",
+            "time": "2027-01-02T18:56:25.798475+00:00"
         },
         {
             "symbol": "BZUSDT",
-            "price": 98.12,
+            "price": 98.63,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 41.376673256568495,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:48:35.052682+00:00"
+            "reason": "price inside bullish OB/FVG zone",
+            "time": "2027-01-02T18:56:26.458289+00:00"
         },
         {
             "symbol": "CAPUSDT",
-            "price": 0.08707,
+            "price": 0.08696,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 51.186440743470605,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:48:35.989728+00:00"
+            "time": "2027-01-02T18:56:27.125933+00:00"
         },
         {
             "symbol": "CASHCATUSDT",
-            "price": 0.04652,
+            "price": 0.0466,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 52.57772498047292,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:48:36.916406+00:00"
+            "time": "2027-01-02T18:56:27.798235+00:00"
         },
         {
             "symbol": "CBRSUSDT",
@@ -1018,546 +1018,546 @@
             "h1_trend": "BEARISH",
             "rsi": 56.27581218231114,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:48:37.864968+00:00"
+            "time": "2027-01-02T18:56:28.472981+00:00"
         },
         {
             "symbol": "CCUSDT",
-            "price": 0.09933,
+            "price": 0.09942,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 55.08284827756971,
             "reason": "RSI bullish; MACD momentum positive; price inside bullish OB/FVG zone",
-            "time": "2027-01-02T18:48:38.852871+00:00"
+            "time": "2027-01-02T18:56:29.139003+00:00"
         },
         {
             "symbol": "CELOUSDT",
-            "price": 0.04622,
+            "price": 0.04635,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 53.600026650898684,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:48:39.818352+00:00"
+            "reason": "price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:56:29.819906+00:00"
         },
         {
             "symbol": "CFXUSDT",
-            "price": 0.02767,
+            "price": 0.0277,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 63.88597685337298,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:40.752072+00:00"
+            "time": "2027-01-02T18:56:30.487330+00:00"
         },
         {
             "symbol": "CHIPUSDT",
-            "price": 0.02068,
+            "price": 0.02083,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 64.55076111384278,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:48:41.674649+00:00"
+            "time": "2027-01-02T18:56:31.152826+00:00"
         },
         {
             "symbol": "CHZUSDT",
-            "price": 0.006023,
+            "price": 0.006034,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 59.7720868755178,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:42.605765+00:00"
+            "time": "2027-01-02T18:56:31.811575+00:00"
         },
         {
             "symbol": "CLUSDT",
-            "price": 89.18,
+            "price": 89.63,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 40.92286125627053,
             "reason": "sell-side liquidity swept",
-            "time": "2027-01-02T18:48:43.551915+00:00"
+            "time": "2027-01-02T18:56:32.477754+00:00"
         },
         {
             "symbol": "CNPYUSDT",
-            "price": 0.04469,
+            "price": 0.04445,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 47.45641456261628,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:48:44.482794+00:00"
+            "time": "2027-01-02T18:56:33.136005+00:00"
         },
         {
             "symbol": "COAIUSDT",
-            "price": 0.1415,
+            "price": 0.1421,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 72.67060202998266,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:45.398293+00:00"
+            "reason": "entry confirmation incomplete",
+            "time": "2027-01-02T18:56:33.803959+00:00"
         },
         {
             "symbol": "COHRUSDT",
-            "price": 228.74,
+            "price": 228.59,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 53.73314464458268,
-            "reason": "bearish BOS/CHOCH",
-            "time": "2027-01-02T18:48:46.326042+00:00"
+            "reason": "M5 bearish engulfing; bearish BOS/CHOCH; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:56:34.478072+00:00"
         },
         {
             "symbol": "COINUSDT",
-            "price": 90.81,
+            "price": 90.87,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 60.44332523868546,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:47.287554+00:00"
+            "time": "2027-01-02T18:56:35.192468+00:00"
         },
         {
             "symbol": "COMPUSDT",
-            "price": 9.948,
+            "price": 9.994,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 58.33375113275942,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:48:48.216018+00:00"
+            "time": "2027-01-02T18:56:35.876675+00:00"
         },
         {
             "symbol": "COREUSDT",
-            "price": 0.006751,
+            "price": 0.006777,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 56.268553097001465,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:48:49.143241+00:00"
+            "time": "2027-01-02T18:56:36.970437+00:00"
         },
         {
             "symbol": "CPUSDT",
-            "price": 0.004306,
+            "price": 0.004292,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 63.34547638062613,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:50.098486+00:00"
+            "reason": "entry confirmation incomplete",
+            "time": "2027-01-02T18:56:37.758723+00:00"
         },
         {
             "symbol": "CRCLUSDT",
-            "price": 42.26,
+            "price": 42.27,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 59.675008752654094,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:51.036555+00:00"
+            "time": "2027-01-02T18:56:38.416033+00:00"
         },
         {
             "symbol": "CROUSDT",
-            "price": 0.03051,
+            "price": 0.03052,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 52.314837783639476,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:48:51.960176+00:00"
+            "time": "2027-01-02T18:56:39.071366+00:00"
         },
         {
             "symbol": "CRVUSDT",
-            "price": 0.1246,
+            "price": 0.1245,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 65.49601822779954,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:48:52.873740+00:00"
+            "time": "2027-01-02T18:56:39.739003+00:00"
         },
         {
             "symbol": "CRWVUSDT",
-            "price": 49.16,
+            "price": 49.15,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 54.799008913750974,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:48:53.805211+00:00"
+            "time": "2027-01-02T18:56:40.415016+00:00"
         },
         {
             "symbol": "CTUSDT",
-            "price": 0.14571,
+            "price": 0.14575,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 70.05965252459086,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:48:54.757326+00:00"
+            "time": "2027-01-02T18:56:41.124217+00:00"
         },
         {
             "symbol": "CVXUSDT",
-            "price": 0.8175,
+            "price": 0.816,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 67.57637124141655,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:48:55.746007+00:00"
+            "time": "2027-01-02T18:56:41.790836+00:00"
         },
         {
             "symbol": "CXMTUSDT",
-            "price": 5.298,
+            "price": 5.292,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 55.803731415255776,
             "reason": "bearish BOS/CHOCH",
-            "time": "2027-01-02T18:48:56.664527+00:00"
+            "time": "2027-01-02T18:56:42.606645+00:00"
         },
         {
             "symbol": "CYPHUSDT",
-            "price": 17.7924,
+            "price": 17.7448,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 59.17683930328503,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:48:57.689293+00:00"
+            "time": "2027-01-02T18:56:43.309371+00:00"
         },
         {
             "symbol": "DASHUSDT",
-            "price": 35.74,
+            "price": 35.35,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 65.31773610451015,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:48:58.600786+00:00"
+            "time": "2027-01-02T18:56:43.970491+00:00"
         },
         {
             "symbol": "DATAUSDT",
-            "price": 0.05954,
+            "price": 0.05963,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 60.787195987362814,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:48:59.573744+00:00"
+            "time": "2027-01-02T18:56:44.644859+00:00"
         },
         {
             "symbol": "DELLUSDT",
-            "price": 343.85,
+            "price": 343.83,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 53.63157457421322,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:49:00.522845+00:00"
+            "time": "2027-01-02T18:56:45.308266+00:00"
         },
         {
             "symbol": "DGAIUSDT",
-            "price": 0.7448,
+            "price": 0.7411,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 43.98050424556479,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:49:01.466011+00:00"
+            "time": "2027-01-02T18:56:45.970388+00:00"
         },
         {
             "symbol": "DNAUSDT",
-            "price": 0.1301,
+            "price": 0.13,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 55.85697985764356,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:02.440641+00:00"
+            "time": "2027-01-02T18:56:46.651152+00:00"
         },
         {
             "symbol": "DOGEUSDT",
-            "price": 0.04383,
+            "price": 0.04375,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 58.146464760150984,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:49:03.438016+00:00"
+            "time": "2027-01-02T18:56:47.306837+00:00"
         },
         {
             "symbol": "DOODUSDT",
-            "price": 0.000991,
+            "price": 0.000994,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 55.86392142759134,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:04.385659+00:00"
+            "time": "2027-01-02T18:56:47.962744+00:00"
         },
         {
             "symbol": "DOSUSDT",
-            "price": 0.05227,
+            "price": 0.05241,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 61.34074361335192,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:05.377396+00:00"
+            "time": "2027-01-02T18:56:48.681007+00:00"
         },
         {
             "symbol": "DOTUSDT",
-            "price": 0.504,
+            "price": 0.5045,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 62.76900926492117,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:49:06.317181+00:00"
+            "time": "2027-01-02T18:56:49.338532+00:00"
         },
         {
             "symbol": "DRAMUSDT",
-            "price": 36.26,
+            "price": 36.25,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 55.46128983540702,
             "reason": "bearish BOS/CHOCH; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:07.346126+00:00"
+            "time": "2027-01-02T18:56:50.003714+00:00"
         },
         {
             "symbol": "DYDXUSDT",
-            "price": 0.05167,
+            "price": 0.05162,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 61.074993669364375,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:08.311412+00:00"
+            "time": "2027-01-02T18:56:50.677898+00:00"
         },
         {
             "symbol": "EDENUSDT",
-            "price": 0.04487,
+            "price": 0.04465,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 63.01070710924518,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:49:09.405500+00:00"
+            "time": "2027-01-02T18:56:51.340512+00:00"
         },
         {
             "symbol": "EDGEUSDT",
-            "price": 0.2404,
+            "price": 0.2413,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 72.12908795408504,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:49:10.358539+00:00"
+            "time": "2027-01-02T18:56:52.013711+00:00"
         },
         {
             "symbol": "EGLDUSDT",
-            "price": 2.334,
+            "price": 2.343,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 60.944141050901905,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:49:11.305294+00:00"
+            "time": "2027-01-02T18:56:52.694343+00:00"
         },
         {
             "symbol": "EIGENUSDT",
-            "price": 0.06605,
+            "price": 0.06571,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 58.49092248390455,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:12.317298+00:00"
+            "time": "2027-01-02T18:56:53.363558+00:00"
         },
         {
             "symbol": "ENAUSDT",
-            "price": 0.11404,
+            "price": 0.11421,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 54.82311904559447,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:49:13.259577+00:00"
+            "time": "2027-01-02T18:56:54.033218+00:00"
         },
         {
             "symbol": "ENJUSDT",
-            "price": 0.01983,
+            "price": 0.01964,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 62.134746740819985,
             "reason": "RSI bullish; MACD momentum positive; M15 volume expansion",
-            "time": "2027-01-02T18:49:14.192297+00:00"
+            "time": "2027-01-02T18:56:54.707150+00:00"
         },
         {
             "symbol": "ENSOUSDT",
-            "price": 0.3028,
+            "price": 0.3025,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 61.33006008113882,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:15.161123+00:00"
+            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:56:55.383706+00:00"
         },
         {
             "symbol": "ENSUSDT",
-            "price": 2.687,
+            "price": 2.685,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 60.829260944506714,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:49:16.175204+00:00"
+            "time": "2027-01-02T18:56:56.146991+00:00"
         },
         {
             "symbol": "ESPUSDT",
-            "price": 0.07346,
+            "price": 0.07329,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 60.489050691063554,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:49:17.119612+00:00"
+            "time": "2027-01-02T18:56:56.846061+00:00"
         },
         {
             "symbol": "ETCUSDT",
-            "price": 4.51,
+            "price": 4.507,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 63.23708985654595,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:18.029108+00:00"
+            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:56:57.522063+00:00"
         },
         {
             "symbol": "ETHFIUSDT",
-            "price": 0.2979,
+            "price": 0.2988,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 58.54959992051983,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:49:18.969930+00:00"
+            "reason": "price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:56:58.265612+00:00"
         },
         {
             "symbol": "ETHUSDT",
-            "price": 1511.49,
+            "price": 1509.2,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 52.20777329872158,
             "reason": "bearish BOS/CHOCH",
-            "time": "2027-01-02T18:49:19.905330+00:00"
+            "time": "2027-01-02T18:56:58.928291+00:00"
         },
         {
             "symbol": "ETHWUSDT",
-            "price": 0.1224,
+            "price": 0.1226,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 70.7139422765036,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:21.033069+00:00"
+            "time": "2027-01-02T18:56:59.685441+00:00"
         },
         {
             "symbol": "EWYUSDT",
-            "price": 120.71,
+            "price": 120.66,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 55.485840235107034,
             "reason": "M15 volume expansion; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:21.953973+00:00"
+            "time": "2027-01-02T18:57:00.377618+00:00"
         },
         {
             "symbol": "FARTCOINUSDT",
-            "price": 0.06285,
+            "price": 0.06297,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 48.01392027002286,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:49:22.880457+00:00"
+            "reason": "price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:57:01.058188+00:00"
         },
         {
             "symbol": "FETUSDT",
-            "price": 0.0691,
+            "price": 0.06906,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 63.78902797856148,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:23.822758+00:00"
+            "time": "2027-01-02T18:57:01.740839+00:00"
         },
         {
             "symbol": "FILUSDT",
-            "price": 0.4312,
+            "price": 0.432,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 68.34837324695977,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:24.760691+00:00"
+            "reason": "entry confirmation incomplete",
+            "time": "2027-01-02T18:57:02.404429+00:00"
         },
         {
             "symbol": "FLOKIUSDT",
@@ -1568,7 +1568,7 @@
             "h1_trend": "BEARISH",
             "rsi": 53.47268249306826,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:25.783695+00:00"
+            "time": "2027-01-02T18:57:03.253017+00:00"
         },
         {
             "symbol": "FLOWUSDT",
@@ -1579,480 +1579,480 @@
             "h1_trend": "BEARISH",
             "rsi": 56.28640704119756,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:49:26.803696+00:00"
+            "time": "2027-01-02T18:57:03.910511+00:00"
         },
         {
             "symbol": "FOGOUSDT",
-            "price": 0.001323,
+            "price": 0.001329,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 55.15450078997014,
             "reason": "MACD momentum negative; M15 volume expansion",
-            "time": "2027-01-02T18:49:27.753924+00:00"
+            "time": "2027-01-02T18:57:04.596109+00:00"
         },
         {
             "symbol": "GALAUSDT",
-            "price": 0.0006982,
+            "price": 0.0007001,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 49.79871711111068,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:49:28.694437+00:00"
+            "reason": "price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:57:05.367027+00:00"
         },
         {
             "symbol": "GIGADEVUSDT",
-            "price": 24.355,
+            "price": 24.369,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 28.11326633381276,
             "reason": "RSI bearish; MACD momentum negative; bearish BOS/CHOCH",
-            "time": "2027-01-02T18:49:29.658054+00:00"
+            "time": "2027-01-02T18:57:06.024074+00:00"
         },
         {
             "symbol": "GIGGLEUSDT",
-            "price": 16.79,
+            "price": 16.81,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 61.120092557149356,
             "reason": "M15 volume expansion",
-            "time": "2027-01-02T18:49:30.604019+00:00"
+            "time": "2027-01-02T18:57:06.731520+00:00"
         },
         {
             "symbol": "GLMUSDT",
-            "price": 0.07473,
+            "price": 0.07479,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 56.39363890233505,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:49:31.579709+00:00"
+            "time": "2027-01-02T18:57:07.413059+00:00"
         },
         {
             "symbol": "GMTUSDT",
-            "price": 0.003984,
+            "price": 0.003987,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 48.968496680135644,
             "reason": "bearish BOS/CHOCH; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:32.690154+00:00"
+            "time": "2027-01-02T18:57:08.099302+00:00"
         },
         {
             "symbol": "GMXUSDT",
-            "price": 6.431,
+            "price": 6.436,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 51.67472307493678,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:49:33.634470+00:00"
+            "time": "2027-01-02T18:57:08.784059+00:00"
         },
         {
             "symbol": "GOOGLUSDT",
-            "price": 275.69,
+            "price": 275.61,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 58.8664564905289,
             "reason": "M15 volume expansion; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:34.587179+00:00"
+            "time": "2027-01-02T18:57:09.445935+00:00"
         },
         {
             "symbol": "GPSUSDT",
-            "price": 0.006157,
+            "price": 0.006153,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 61.48376438964649,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:49:35.533832+00:00"
+            "time": "2027-01-02T18:57:10.122123+00:00"
         },
         {
             "symbol": "GRAMUSDT",
-            "price": 0.6851,
+            "price": 0.6841,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 63.7020295240479,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:36.555729+00:00"
+            "time": "2027-01-02T18:57:10.797301+00:00"
         },
         {
             "symbol": "GRASSUSDT",
-            "price": 0.3688,
+            "price": 0.3699,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 60.15722574835744,
             "reason": "RSI bullish; MACD momentum positive; bullish BOS/CHOCH",
-            "time": "2027-01-02T18:49:37.550792+00:00"
+            "time": "2027-01-02T18:57:11.455053+00:00"
         },
         {
             "symbol": "GRTUSDT",
-            "price": 0.01262,
+            "price": 0.01264,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 62.50943561992383,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:38.653900+00:00"
+            "time": "2027-01-02T18:57:12.123143+00:00"
         },
         {
             "symbol": "GRVTUSDT",
-            "price": 0.13321,
+            "price": 0.13342,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 52.185218722773605,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:49:39.585048+00:00"
+            "time": "2027-01-02T18:57:12.828841+00:00"
         },
         {
             "symbol": "HBARUSDT",
-            "price": 0.04149,
+            "price": 0.04148,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 64.11871477607474,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:40.510281+00:00"
+            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:57:13.488529+00:00"
         },
         {
             "symbol": "HMSTRUSDT",
-            "price": 9.02e-05,
+            "price": 9.019e-05,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 59.16837632181189,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:41.453853+00:00"
+            "time": "2027-01-02T18:57:14.156059+00:00"
         },
         {
             "symbol": "HOMEUSDT",
-            "price": 0.00931,
+            "price": 0.009388,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 52.913101194327034,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:49:42.377265+00:00"
+            "time": "2027-01-02T18:57:14.824804+00:00"
         },
         {
             "symbol": "HOODUSDT",
-            "price": 67.25,
+            "price": 67.24,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 54.00043092832433,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:49:43.319347+00:00"
+            "time": "2027-01-02T18:57:15.555916+00:00"
         },
         {
             "symbol": "HUMAUSDT",
-            "price": 0.005105,
+            "price": 0.005095,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 43.94200170652819,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:49:44.247704+00:00"
+            "time": "2027-01-02T18:57:16.238927+00:00"
         },
         {
             "symbol": "HUSDT",
-            "price": 0.003925,
+            "price": 0.003941,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 58.56706825320719,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:45.183626+00:00"
+            "time": "2027-01-02T18:57:16.911923+00:00"
         },
         {
             "symbol": "HYPEUSDT",
-            "price": 69.907,
+            "price": 70.017,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 64.54620916280592,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:49:46.108933+00:00"
+            "time": "2027-01-02T18:57:17.577121+00:00"
         },
         {
             "symbol": "ICPUSDT",
-            "price": 1.328,
+            "price": 1.332,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 62.701671889296136,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:47.048868+00:00"
+            "time": "2027-01-02T18:57:18.238897+00:00"
         },
         {
             "symbol": "IMXUSDT",
-            "price": 0.06439,
+            "price": 0.06434,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 57.62409562354977,
-            "reason": "M15 volume expansion; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:47.983444+00:00"
+            "reason": "M5 bearish engulfing; M15 volume expansion; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:57:18.913334+00:00"
         },
         {
             "symbol": "INJUSDT",
-            "price": 4.515,
+            "price": 4.527,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 51.158582637781166,
-            "reason": "buy-side liquidity swept",
-            "time": "2027-01-02T18:49:48.909314+00:00"
+            "reason": "buy-side liquidity swept; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:57:19.573355+00:00"
         },
         {
             "symbol": "INTCUSDT",
-            "price": 53.76,
+            "price": 53.73,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 56.14005574219326,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:49:49.829582+00:00"
+            "reason": "price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:57:20.233544+00:00"
         },
         {
             "symbol": "INTWUSDT",
-            "price": 4.353,
+            "price": 4.351,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 55.700162888225684,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:49:50.949061+00:00"
+            "reason": "price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:57:20.918417+00:00"
         },
         {
             "symbol": "IONQUSDT",
-            "price": 30.39,
+            "price": 30.4,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 45.80394529026,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:49:51.915678+00:00"
+            "time": "2027-01-02T18:57:21.652346+00:00"
         },
         {
             "symbol": "IOSTUSDT",
-            "price": 0.0004871,
+            "price": 0.0004884,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 61.340797803853874,
-            "reason": "M15 volume expansion",
-            "time": "2027-01-02T18:49:52.856666+00:00"
+            "reason": "M15 volume expansion; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:57:22.353964+00:00"
         },
         {
             "symbol": "IOTAUSDT",
-            "price": 0.02172,
+            "price": 0.02169,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 57.4552952378634,
             "reason": "M15 volume expansion",
-            "time": "2027-01-02T18:49:53.832053+00:00"
+            "time": "2027-01-02T18:57:23.023487+00:00"
         },
         {
             "symbol": "IRENUSDT",
-            "price": 11.98,
+            "price": 11.96,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 60.15005172070159,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:54.763896+00:00"
+            "time": "2027-01-02T18:57:23.681394+00:00"
         },
         {
             "symbol": "IRYSUSDT",
-            "price": 0.01173,
+            "price": 0.01174,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 48.80090327464317,
             "reason": "M15 volume expansion",
-            "time": "2027-01-02T18:49:55.696656+00:00"
+            "time": "2027-01-02T18:57:24.335114+00:00"
         },
         {
             "symbol": "JCTUSDT",
-            "price": 0.0007053,
+            "price": 0.0007082,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 56.44082645303553,
             "reason": "M15 volume expansion; buy-side liquidity swept; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:56.643312+00:00"
+            "time": "2027-01-02T18:57:25.002559+00:00"
         },
         {
             "symbol": "JELLYJELLYUSDT",
-            "price": 0.03328,
+            "price": 0.03323,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 36.20949667406385,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:49:57.559700+00:00"
+            "time": "2027-01-02T18:57:25.736759+00:00"
         },
         {
             "symbol": "JTOUSDT",
-            "price": 0.1596,
+            "price": 0.1589,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 58.33477993056334,
             "reason": "M15 volume expansion; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:58.488576+00:00"
+            "time": "2027-01-02T18:57:26.406364+00:00"
         },
         {
             "symbol": "JUPUSDT",
-            "price": 0.1848,
+            "price": 0.1849,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 68.05638964253632,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:49:59.484629+00:00"
+            "time": "2027-01-02T18:57:27.066044+00:00"
         },
         {
             "symbol": "KAITOUSDT",
-            "price": 0.099,
+            "price": 0.0991,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 52.19132923291858,
             "reason": "bearish BOS/CHOCH; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:00.413269+00:00"
+            "time": "2027-01-02T18:57:27.848116+00:00"
         },
         {
             "symbol": "KATUSDT",
-            "price": 0.002187,
+            "price": 0.002186,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 56.52869443347687,
             "reason": "bearish BOS/CHOCH; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:01.375331+00:00"
+            "time": "2027-01-02T18:57:28.528441+00:00"
         },
         {
             "symbol": "KGENUSDT",
-            "price": 0.06815,
+            "price": 0.06809,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 49.76534141327913,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:50:02.340312+00:00"
+            "time": "2027-01-02T18:57:29.193786+00:00"
         },
         {
             "symbol": "KITEUSDT",
-            "price": 0.06155,
+            "price": 0.06149,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 60.79692203620919,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:50:03.600068+00:00"
+            "reason": "M5 bearish engulfing",
+            "time": "2027-01-02T18:57:29.863216+00:00"
         },
         {
             "symbol": "KMNOUSDT",
-            "price": 0.01778,
+            "price": 0.01785,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 52.56218380317598,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:50:04.531051+00:00"
+            "time": "2027-01-02T18:57:30.544763+00:00"
         },
         {
             "symbol": "KORUUSDT",
-            "price": 5.321,
+            "price": 5.314,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 54.87893843935413,
-            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:05.499628+00:00"
+            "reason": "price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:57:31.201783+00:00"
         },
         {
             "symbol": "KSMUSDT",
-            "price": 1.922,
+            "price": 1.926,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 59.875167758550134,
             "reason": "bearish BOS/CHOCH; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:06.423321+00:00"
+            "time": "2027-01-02T18:57:31.990958+00:00"
         },
         {
             "symbol": "LABUSDT",
-            "price": 0.02042,
+            "price": 0.02044,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 62.224675258133864,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:50:07.366580+00:00"
+            "time": "2027-01-02T18:57:32.657645+00:00"
         },
         {
             "symbol": "LAUSDT",
-            "price": 0.02874,
+            "price": 0.02872,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 57.59687522814871,
             "reason": "M15 volume expansion; bearish BOS/CHOCH",
-            "time": "2027-01-02T18:50:08.300999+00:00"
+            "time": "2027-01-02T18:57:33.326306+00:00"
         },
         {
             "symbol": "LAYERUSDT",
@@ -2063,84 +2063,84 @@
             "h1_trend": "BEARISH",
             "rsi": 60.58621939098723,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:09.238405+00:00"
+            "time": "2027-01-02T18:57:34.011350+00:00"
         },
         {
             "symbol": "LDOUSDT",
-            "price": 0.2083,
+            "price": 0.2085,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 60.40993317659732,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:10.160186+00:00"
+            "time": "2027-01-02T18:57:34.673186+00:00"
         },
         {
             "symbol": "LIGHTUSDT",
-            "price": 0.2814,
+            "price": 0.2809,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 49.875592896072725,
             "reason": "MACD momentum positive",
-            "time": "2027-01-02T18:50:11.089400+00:00"
+            "time": "2027-01-02T18:57:35.348746+00:00"
         },
         {
             "symbol": "LINEAUSDT",
-            "price": 0.00172,
+            "price": 0.001717,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 57.16150315334828,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:50:12.213530+00:00"
+            "time": "2027-01-02T18:57:36.033545+00:00"
         },
         {
             "symbol": "LINKUSDT",
-            "price": 7.07,
+            "price": 7.061,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 59.03796470655148,
-            "reason": "M5 bearish engulfing",
-            "time": "2027-01-02T18:50:13.121914+00:00"
+            "reason": "entry confirmation incomplete",
+            "time": "2027-01-02T18:57:36.696832+00:00"
         },
         {
             "symbol": "LITEUSDT",
-            "price": 580.63,
+            "price": 578.88,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 54.00198085828649,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:50:14.036871+00:00"
+            "time": "2027-01-02T18:57:37.357703+00:00"
         },
         {
             "symbol": "LITUSDT",
-            "price": 2.4506,
+            "price": 2.442,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 65.67863314724767,
-            "reason": "M15 volume expansion; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:14.945579+00:00"
+            "reason": "M5 bearish engulfing; M15 volume expansion",
+            "time": "2027-01-02T18:57:38.016313+00:00"
         },
         {
             "symbol": "LPTUSDT",
-            "price": 0.6219,
+            "price": 0.6213,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 63.61587732382729,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:16.018411+00:00"
+            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:57:38.725442+00:00"
         },
         {
             "symbol": "LQTYUSDT",
@@ -2151,51 +2151,51 @@
             "h1_trend": "BEARISH",
             "rsi": 60.66467727927333,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:16.944733+00:00"
+            "time": "2027-01-02T18:57:39.412594+00:00"
         },
         {
             "symbol": "LTCUSDT",
-            "price": 39.65,
+            "price": 39.55,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 66.11729765016605,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:17.904367+00:00"
+            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:57:40.229848+00:00"
         },
         {
             "symbol": "LUNAUSDT",
-            "price": 0.02565,
+            "price": 0.02561,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 59.617595754340336,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:18.838885+00:00"
+            "reason": "M5 bearish engulfing",
+            "time": "2027-01-02T18:57:40.924799+00:00"
         },
         {
             "symbol": "MAGICUSDT",
-            "price": 0.0727,
+            "price": 0.07251,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 57.85033209667296,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:50:19.779906+00:00"
+            "time": "2027-01-02T18:57:41.619041+00:00"
         },
         {
             "symbol": "MANAUSDT",
-            "price": 0.04074,
+            "price": 0.04077,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 62.84004860016566,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:20.728338+00:00"
+            "time": "2027-01-02T18:57:42.296209+00:00"
         },
         {
             "symbol": "MASKUSDT",
@@ -2206,205 +2206,205 @@
             "h1_trend": "BEARISH",
             "rsi": 57.43051336217996,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:50:21.750318+00:00"
+            "time": "2027-01-02T18:57:43.121064+00:00"
         },
         {
             "symbol": "MEGAUSDT",
-            "price": 0.03492,
+            "price": 0.0349,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 68.2124147861966,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:22.701103+00:00"
+            "time": "2027-01-02T18:57:43.805094+00:00"
         },
         {
             "symbol": "MEMEUSDT",
-            "price": 0.0003752,
+            "price": 0.0003749,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 65.54682194309868,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:50:23.640153+00:00"
+            "time": "2027-01-02T18:57:44.466600+00:00"
         },
         {
             "symbol": "MERLUSDT",
-            "price": 0.02407,
+            "price": 0.02406,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 57.68338261602658,
             "reason": "M15 volume expansion; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:24.578766+00:00"
+            "time": "2027-01-02T18:57:45.117060+00:00"
         },
         {
             "symbol": "METAUSDT",
-            "price": 686.84,
+            "price": 686.82,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 55.00346532085747,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:50:25.518245+00:00"
+            "time": "2027-01-02T18:57:45.796661+00:00"
         },
         {
             "symbol": "METISUSDT",
-            "price": 1.575,
+            "price": 1.573,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 48.9360837655697,
             "reason": "bearish BOS/CHOCH",
-            "time": "2027-01-02T18:50:26.453405+00:00"
+            "time": "2027-01-02T18:57:46.468591+00:00"
         },
         {
             "symbol": "METUSDT",
-            "price": 0.1597,
+            "price": 0.1598,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 56.74345636191653,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:50:27.406218+00:00"
+            "time": "2027-01-02T18:57:47.171945+00:00"
         },
         {
             "symbol": "MEUSDT",
-            "price": 0.0262,
+            "price": 0.02617,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 61.93969401180792,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:28.390458+00:00"
+            "time": "2027-01-02T18:57:47.852310+00:00"
         },
         {
             "symbol": "MEWUSDT",
-            "price": 0.000257,
+            "price": 0.0002572,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 72.34480799221512,
-            "reason": "M15 volume expansion; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:29.332096+00:00"
+            "reason": "M15 volume expansion",
+            "time": "2027-01-02T18:57:48.535894+00:00"
         },
         {
             "symbol": "MINAUSDT",
-            "price": 0.03752,
+            "price": 0.03747,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 56.89610885616526,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:50:30.263545+00:00"
+            "time": "2027-01-02T18:57:49.210157+00:00"
         },
         {
             "symbol": "MINIMAXUSDT",
-            "price": 21.93,
+            "price": 21.92,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 68.38955300495716,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:50:31.265773+00:00"
+            "time": "2027-01-02T18:57:49.883570+00:00"
         },
         {
             "symbol": "MMTUSDT",
-            "price": 0.1328,
+            "price": 0.1322,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 62.438414705820165,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:32.185957+00:00"
+            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:57:50.611427+00:00"
         },
         {
             "symbol": "MONUSDT",
-            "price": 0.008705,
+            "price": 0.008671,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 53.25677641431093,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:50:33.134048+00:00"
+            "time": "2027-01-02T18:57:51.278780+00:00"
         },
         {
             "symbol": "MOODENGUSDT",
-            "price": 0.02352,
+            "price": 0.0235,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 58.44995258116339,
             "reason": "M15 volume expansion",
-            "time": "2027-01-02T18:50:34.060017+00:00"
+            "time": "2027-01-02T18:57:51.945733+00:00"
         },
         {
             "symbol": "MORPHOUSDT",
-            "price": 1.3617,
+            "price": 1.3611,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 54.21267811419952,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:50:34.995284+00:00"
+            "time": "2027-01-02T18:57:52.617194+00:00"
         },
         {
             "symbol": "MOVEUSDT",
-            "price": 0.003412,
+            "price": 0.00341,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 55.567694881842556,
             "reason": "bearish BOS/CHOCH",
-            "time": "2027-01-02T18:50:35.912644+00:00"
+            "time": "2027-01-02T18:57:53.360053+00:00"
         },
         {
             "symbol": "MRNAUSDT",
-            "price": 250.64,
+            "price": 250.87,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 57.56889855102099,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:50:36.838482+00:00"
+            "time": "2027-01-02T18:57:54.131557+00:00"
         },
         {
             "symbol": "MRVLUSDT",
-            "price": 149.57,
+            "price": 149.52,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 51.88292705067906,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:50:37.787718+00:00"
+            "time": "2027-01-02T18:57:54.789996+00:00"
         },
         {
             "symbol": "MSFTUSDT",
-            "price": 449.67,
+            "price": 449.68,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 57.50323215408926,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:38.768981+00:00"
+            "time": "2027-01-02T18:57:55.697623+00:00"
         },
         {
             "symbol": "MSTRUSDT",
@@ -2415,62 +2415,62 @@
             "h1_trend": "BEARISH",
             "rsi": 63.29495699359397,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:39.689445+00:00"
+            "time": "2027-01-02T18:57:56.354449+00:00"
         },
         {
             "symbol": "MSTUUSDT",
-            "price": 4.754,
+            "price": 4.757,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 62.883556117414166,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:40.598967+00:00"
+            "time": "2027-01-02T18:57:57.186187+00:00"
         },
         {
             "symbol": "MUBARAKUSDT",
-            "price": 0.024243,
+            "price": 0.024152,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 50.95670099614284,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:50:41.527376+00:00"
+            "time": "2027-01-02T18:57:58.030760+00:00"
         },
         {
             "symbol": "MUUSDT",
-            "price": 658.0,
+            "price": 657.71,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 56.1352231699884,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:50:42.478380+00:00"
+            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:57:58.687787+00:00"
         },
         {
             "symbol": "MUUUSDT",
-            "price": 9.89,
+            "price": 9.888,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 56.04922996428188,
             "reason": "M15 volume expansion; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:43.568807+00:00"
+            "time": "2027-01-02T18:57:59.358274+00:00"
         },
         {
             "symbol": "MVLLUSDT",
-            "price": 8.325,
+            "price": 8.318,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 50.66910180751847,
             "reason": "bearish BOS/CHOCH",
-            "time": "2027-01-02T18:50:44.499965+00:00"
+            "time": "2027-01-02T18:58:00.041046+00:00"
         },
         {
             "symbol": "NBISUSDT",
@@ -2481,194 +2481,194 @@
             "h1_trend": "BEARISH",
             "rsi": 57.95621262588451,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:45.427613+00:00"
+            "time": "2027-01-02T18:58:00.944111+00:00"
         },
         {
             "symbol": "NEARUSDT",
-            "price": 2.552,
+            "price": 2.554,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 63.76559406610576,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:50:46.336072+00:00"
+            "time": "2027-01-02T18:58:01.604792+00:00"
         },
         {
             "symbol": "NEIROUSDT",
-            "price": 3.73e-05,
+            "price": 3.726e-05,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 62.089707847309995,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:47.284198+00:00"
+            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:58:02.283644+00:00"
         },
         {
             "symbol": "NESUSDT",
-            "price": 0.05847,
+            "price": 0.0586,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 55.72150239377385,
             "reason": "bearish BOS/CHOCH",
-            "time": "2027-01-02T18:50:48.206782+00:00"
+            "time": "2027-01-02T18:58:02.955791+00:00"
         },
         {
             "symbol": "NETUSDT",
-            "price": 402.72,
+            "price": 402.81,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 57.37361711445001,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:50:49.278249+00:00"
+            "time": "2027-01-02T18:58:03.631404+00:00"
         },
         {
             "symbol": "NGUSDT",
-            "price": 2.767,
+            "price": 2.765,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 43.673198825687145,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:50:50.309344+00:00"
+            "time": "2027-01-02T18:58:04.296158+00:00"
         },
         {
             "symbol": "NIGHTUSDT",
-            "price": 0.040955,
+            "price": 0.040927,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 55.84766133220921,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:50:51.253269+00:00"
+            "time": "2027-01-02T18:58:05.021993+00:00"
         },
         {
             "symbol": "NMRUSDT",
-            "price": 6.663,
+            "price": 6.662,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 47.89569688990401,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:52.181441+00:00"
+            "time": "2027-01-02T18:58:05.773372+00:00"
         },
         {
             "symbol": "NOTUSDT",
-            "price": 0.000268,
+            "price": 0.0002673,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 64.27751329466702,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:50:53.106437+00:00"
+            "time": "2027-01-02T18:58:06.564111+00:00"
         },
         {
             "symbol": "NVDAUSDT",
-            "price": 131.94,
+            "price": 132.03,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 57.36569684744667,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:50:54.039946+00:00"
+            "reason": "price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:58:07.224243+00:00"
         },
         {
             "symbol": "NVDLUSDT",
-            "price": 9.781,
+            "price": 9.795,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 56.9436868443186,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:50:55.068109+00:00"
+            "reason": "price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:58:07.921584+00:00"
         },
         {
             "symbol": "OFCUSDT",
-            "price": 0.001832,
+            "price": 0.001829,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 55.776599835561036,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:50:56.079290+00:00"
+            "time": "2027-01-02T18:58:08.579803+00:00"
         },
         {
             "symbol": "OKBUSDT",
-            "price": 84.58,
+            "price": 84.46,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 47.93142173245495,
             "reason": "MACD momentum positive",
-            "time": "2027-01-02T18:50:57.011028+00:00"
+            "time": "2027-01-02T18:58:09.243516+00:00"
         },
         {
             "symbol": "OLUSDT",
-            "price": 0.001862,
+            "price": 0.00187,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 48.31195134912862,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:57.938083+00:00"
+            "time": "2027-01-02T18:58:09.912243+00:00"
         },
         {
             "symbol": "ONDOUSDT",
-            "price": 0.127,
+            "price": 0.1269,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 54.30385544182154,
             "reason": "bearish BOS/CHOCH; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:58.870728+00:00"
+            "time": "2027-01-02T18:58:10.579739+00:00"
         },
         {
             "symbol": "ONEUSDT",
-            "price": 0.000804,
+            "price": 0.0008035,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 57.76149614130753,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:50:59.832679+00:00"
+            "time": "2027-01-02T18:58:11.239357+00:00"
         },
         {
             "symbol": "ONTUSDT",
-            "price": 0.02756,
+            "price": 0.02757,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 51.037395097642055,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:00.799897+00:00"
+            "time": "2027-01-02T18:58:12.030869+00:00"
         },
         {
             "symbol": "OPGUSDT",
-            "price": 0.13747,
+            "price": 0.13728,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 53.11419781469151,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:01.752121+00:00"
+            "reason": "M5 bearish engulfing",
+            "time": "2027-01-02T18:58:12.717026+00:00"
         },
         {
             "symbol": "OPNUSDT",
@@ -2679,18 +2679,18 @@
             "h1_trend": "BEARISH",
             "rsi": 61.02373468847846,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:51:02.764384+00:00"
+            "time": "2027-01-02T18:58:13.391119+00:00"
         },
         {
             "symbol": "OPUSDT",
-            "price": 0.06065,
+            "price": 0.06052,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 62.1110497141498,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:03.673153+00:00"
+            "time": "2027-01-02T18:58:14.054418+00:00"
         },
         {
             "symbol": "ORCLUSDT",
@@ -2701,7 +2701,7 @@
             "h1_trend": "BEARISH",
             "rsi": 57.24401407140349,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:51:04.868886+00:00"
+            "time": "2027-01-02T18:58:14.710054+00:00"
         },
         {
             "symbol": "ORDERUSDT",
@@ -2712,51 +2712,51 @@
             "h1_trend": "BEARISH",
             "rsi": 58.84939481029528,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:51:05.815924+00:00"
+            "time": "2027-01-02T18:58:15.492553+00:00"
         },
         {
             "symbol": "ORDIUSDT",
-            "price": 2.085,
+            "price": 2.081,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 61.6264677487338,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:06.773976+00:00"
+            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:58:16.253186+00:00"
         },
         {
             "symbol": "OUSDT",
-            "price": 0.1415,
+            "price": 0.1418,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 56.575175254949436,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:51:07.696969+00:00"
+            "time": "2027-01-02T18:58:16.924658+00:00"
         },
         {
             "symbol": "OXYUSDT",
-            "price": 56.625,
+            "price": 56.672,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 46.20624939989105,
             "reason": "sell-side liquidity swept; price inside bullish OB/FVG zone",
-            "time": "2027-01-02T18:51:08.661706+00:00"
+            "time": "2027-01-02T18:58:17.633871+00:00"
         },
         {
             "symbol": "PANWUSDT",
-            "price": 503.01,
+            "price": 503.15,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 39.20473311208769,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:51:09.832889+00:00"
+            "time": "2027-01-02T18:58:18.309072+00:00"
         },
         {
             "symbol": "PARTIUSDT",
@@ -2767,73 +2767,73 @@
             "h1_trend": "BEARISH",
             "rsi": 49.163008333196984,
             "reason": "M15 volume expansion",
-            "time": "2027-01-02T18:51:10.829214+00:00"
+            "time": "2027-01-02T18:58:19.006702+00:00"
         },
         {
             "symbol": "PENDLEUSDT",
-            "price": 0.9302,
+            "price": 0.9303,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 64.32780971455094,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:11.800953+00:00"
+            "time": "2027-01-02T18:58:19.719322+00:00"
         },
         {
             "symbol": "PENGUUSDT",
-            "price": 0.003416,
+            "price": 0.003411,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 61.14048800472582,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:51:12.883106+00:00"
+            "time": "2027-01-02T18:58:20.392053+00:00"
         },
         {
             "symbol": "PEOPLEUSDT",
-            "price": 0.004116,
+            "price": 0.004113,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 58.95047280406425,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:51:13.790896+00:00"
+            "time": "2027-01-02T18:58:21.066595+00:00"
         },
         {
             "symbol": "PEPEUSDT",
-            "price": 3.4409e-06,
+            "price": 3.4419e-06,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 54.5435400618418,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:51:14.716211+00:00"
+            "time": "2027-01-02T18:58:21.739776+00:00"
         },
         {
             "symbol": "PIEVERSEUSDT",
-            "price": 4.5578,
+            "price": 4.5681,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 66.09686258698117,
             "reason": "RSI bullish; MACD momentum positive; bullish BOS/CHOCH",
-            "time": "2027-01-02T18:51:15.650205+00:00"
+            "time": "2027-01-02T18:58:22.401786+00:00"
         },
         {
             "symbol": "PIPPINUSDT",
-            "price": 0.009748,
+            "price": 0.00974,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 58.65187001388607,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:51:16.600426+00:00"
+            "time": "2027-01-02T18:58:23.119049+00:00"
         },
         {
             "symbol": "PIUSDT",
@@ -2844,128 +2844,128 @@
             "h1_trend": "BULLISH",
             "rsi": 64.66034727527206,
             "reason": "RSI bullish; MACD momentum positive; bullish BOS/CHOCH",
-            "time": "2027-01-02T18:51:17.514171+00:00"
+            "time": "2027-01-02T18:58:23.796256+00:00"
         },
         {
             "symbol": "PLTRUSDT",
-            "price": 205.58,
+            "price": 205.41,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 54.56362975044906,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:51:18.467890+00:00"
+            "time": "2027-01-02T18:58:24.455214+00:00"
         },
         {
             "symbol": "PLUMEUSDT",
-            "price": 0.007815,
+            "price": 0.007805,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 50.891484262134945,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:19.633882+00:00"
+            "reason": "entry confirmation incomplete",
+            "time": "2027-01-02T18:58:25.116947+00:00"
         },
         {
             "symbol": "POLUSDT",
-            "price": 0.05141,
+            "price": 0.05137,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 55.11430782561279,
             "reason": "bearish BOS/CHOCH; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:20.582426+00:00"
+            "time": "2027-01-02T18:58:25.777685+00:00"
         },
         {
             "symbol": "PONSUSDT",
-            "price": 0.10888,
+            "price": 0.10877,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 64.08988622493644,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:21.483457+00:00"
+            "time": "2027-01-02T18:58:26.440871+00:00"
         },
         {
             "symbol": "POPCATUSDT",
-            "price": 0.02885,
+            "price": 0.02886,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 64.52942403129289,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:51:22.404787+00:00"
+            "time": "2027-01-02T18:58:27.107223+00:00"
         },
         {
             "symbol": "PROSUSDT",
-            "price": 0.5559,
+            "price": 0.5557,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 69.82140985690462,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:23.343518+00:00"
+            "time": "2027-01-02T18:58:27.782145+00:00"
         },
         {
             "symbol": "PROVEUSDT",
-            "price": 0.0926,
+            "price": 0.09245,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 52.27926709484392,
             "reason": "bearish BOS/CHOCH",
-            "time": "2027-01-02T18:51:24.243430+00:00"
+            "time": "2027-01-02T18:58:28.461411+00:00"
         },
         {
             "symbol": "PUMPUSDT",
-            "price": 0.003551,
+            "price": 0.003553,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 53.22760307957473,
             "reason": "MACD momentum positive",
-            "time": "2027-01-02T18:51:25.314206+00:00"
+            "time": "2027-01-02T18:58:29.125296+00:00"
         },
         {
             "symbol": "PYTHUSDT",
-            "price": 0.03654,
+            "price": 0.03648,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 59.8442650153915,
-            "reason": "M5 bearish engulfing",
-            "time": "2027-01-02T18:51:26.243218+00:00"
+            "reason": "entry confirmation incomplete",
+            "time": "2027-01-02T18:58:29.798914+00:00"
         },
         {
             "symbol": "QQQUSDT",
-            "price": 652.12,
+            "price": 652.05,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 58.02835660723138,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:51:27.163181+00:00"
+            "time": "2027-01-02T18:58:30.477692+00:00"
         },
         {
             "symbol": "QTUMUSDT",
-            "price": 0.5329,
+            "price": 0.5332,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 67.03137639477153,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:28.059142+00:00"
+            "time": "2027-01-02T18:58:31.251441+00:00"
         },
         {
             "symbol": "QUANTUSDT",
@@ -2976,194 +2976,194 @@
             "h1_trend": "BULLISH",
             "rsi": 69.30140607195023,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:51:28.953366+00:00"
+            "time": "2027-01-02T18:58:31.927066+00:00"
         },
         {
             "symbol": "RAVEUSDT",
-            "price": 0.04818,
+            "price": 0.04815,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 64.94949376845102,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:51:29.875031+00:00"
+            "time": "2027-01-02T18:58:32.639329+00:00"
         },
         {
             "symbol": "RAYUSDT",
-            "price": 1.2106,
+            "price": 1.2118,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 60.400989918594604,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:51:30.776878+00:00"
+            "time": "2027-01-02T18:58:33.303341+00:00"
         },
         {
             "symbol": "RECALLUSDT",
-            "price": 0.01604,
+            "price": 0.01603,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 60.14310659136507,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:51:31.684601+00:00"
+            "time": "2027-01-02T18:58:33.970237+00:00"
         },
         {
             "symbol": "RENDERUSDT",
-            "price": 0.9643,
+            "price": 0.9659,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 61.41188753432897,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:32.580133+00:00"
+            "time": "2027-01-02T18:58:34.651091+00:00"
         },
         {
             "symbol": "RESOLVUSDT",
-            "price": 0.007018,
+            "price": 0.007009,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 56.15359146400685,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:51:33.592538+00:00"
+            "time": "2027-01-02T18:58:35.305334+00:00"
         },
         {
             "symbol": "REUSDT",
-            "price": 0.12978,
+            "price": 0.1295,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 59.05811452202707,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:34.564480+00:00"
+            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:58:35.970423+00:00"
         },
         {
             "symbol": "RIVERUSDT",
-            "price": 1.0755,
+            "price": 1.0677,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 69.57347067761704,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:51:35.469006+00:00"
+            "time": "2027-01-02T18:58:36.636050+00:00"
         },
         {
             "symbol": "RKLBUSDT",
-            "price": 50.39,
+            "price": 50.4,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 53.80682176545623,
             "reason": "bearish BOS/CHOCH; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:36.432202+00:00"
+            "time": "2027-01-02T18:58:37.300280+00:00"
         },
         {
             "symbol": "ROBOUSDT",
-            "price": 0.002485,
+            "price": 0.002486,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 51.498313148002666,
             "reason": "bearish BOS/CHOCH",
-            "time": "2027-01-02T18:51:37.324963+00:00"
+            "time": "2027-01-02T18:58:37.971333+00:00"
         },
         {
             "symbol": "RSRUSDT",
-            "price": 0.0008948,
+            "price": 0.0008927,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 55.39677019964486,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:51:38.221745+00:00"
+            "reason": "M5 bearish engulfing",
+            "time": "2027-01-02T18:58:38.636723+00:00"
         },
         {
             "symbol": "SAHARAUSDT",
-            "price": 0.003654,
+            "price": 0.00365,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 65.75661590248362,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:51:39.121560+00:00"
+            "reason": "price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:58:39.328618+00:00"
         },
         {
             "symbol": "SAMSUNGUSDT",
-            "price": 125.78,
+            "price": 125.72,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 56.947385222080925,
-            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:40.093397+00:00"
+            "reason": "price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:58:39.996121+00:00"
         },
         {
             "symbol": "SANDUSDT",
-            "price": 0.02573,
+            "price": 0.02571,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 62.54273437229554,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:40.983941+00:00"
+            "time": "2027-01-02T18:58:40.654849+00:00"
         },
         {
             "symbol": "SATSUSDT",
-            "price": 5.765e-09,
+            "price": 5.76e-09,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 60.42147581267006,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:41.912438+00:00"
+            "time": "2027-01-02T18:58:41.316236+00:00"
         },
         {
             "symbol": "SEIUSDT",
-            "price": 0.02841,
+            "price": 0.02838,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 58.866228343200476,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:42.824349+00:00"
+            "time": "2027-01-02T18:58:41.979784+00:00"
         },
         {
             "symbol": "SENTUSDT",
-            "price": 0.02446,
+            "price": 0.02442,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 72.07852035652239,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:51:43.741691+00:00"
+            "time": "2027-01-02T18:58:42.655881+00:00"
         },
         {
             "symbol": "SHELLUSDT",
-            "price": 0.0246,
+            "price": 0.02461,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 58.03827678067127,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:44.662226+00:00"
+            "time": "2027-01-02T18:58:43.387095+00:00"
         },
         {
             "symbol": "SHIBUSDT",
@@ -3174,51 +3174,51 @@
             "h1_trend": "BEARISH",
             "rsi": 58.02732179171889,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:45.558188+00:00"
+            "time": "2027-01-02T18:58:44.136991+00:00"
         },
         {
             "symbol": "SKDDUSDT",
-            "price": 9.01,
+            "price": 9.007,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 41.85444426315141,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:51:46.451934+00:00"
+            "time": "2027-01-02T18:58:44.818983+00:00"
         },
         {
             "symbol": "SKHYNIXUSDT",
-            "price": 796.6,
+            "price": 796.3,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 57.53554292620029,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:47.528681+00:00"
+            "time": "2027-01-02T18:58:45.492489+00:00"
         },
         {
             "symbol": "SKHYUSDT",
-            "price": 112.32,
+            "price": 112.3,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 58.325427115912646,
-            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:48.425185+00:00"
+            "reason": "price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:58:46.153300+00:00"
         },
         {
             "symbol": "SKUUUSDT",
-            "price": 8.205,
+            "price": 8.199,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 57.06767254460856,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:51:49.409263+00:00"
+            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:58:46.889415+00:00"
         },
         {
             "symbol": "SKYUSDT",
@@ -3228,8 +3228,8 @@
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 60.077293590057835,
-            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:50.406703+00:00"
+            "reason": "price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:58:47.574386+00:00"
         },
         {
             "symbol": "SLXUSDT",
@@ -3240,18 +3240,18 @@
             "h1_trend": "BEARISH",
             "rsi": 63.25122381492941,
             "reason": "bearish BOS/CHOCH; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:51.304296+00:00"
+            "time": "2027-01-02T18:58:48.240429+00:00"
         },
         {
             "symbol": "SNDKUSDT",
-            "price": 81.15,
+            "price": 81.07,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 55.06121756842186,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:52.225484+00:00"
+            "time": "2027-01-02T18:58:48.909922+00:00"
         },
         {
             "symbol": "SNXUSDT",
@@ -3262,139 +3262,139 @@
             "h1_trend": "BEARISH",
             "rsi": 73.42343598560416,
             "reason": "M15 volume expansion",
-            "time": "2027-01-02T18:51:53.133783+00:00"
+            "time": "2027-01-02T18:58:49.619589+00:00"
         },
         {
             "symbol": "SNXXUSDT",
-            "price": 12.722,
+            "price": 12.705,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 55.55982400349218,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:51:54.071930+00:00"
+            "time": "2027-01-02T18:58:50.322785+00:00"
         },
         {
             "symbol": "SOLUSDT",
-            "price": 57.73,
+            "price": 57.71,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 60.88801692251649,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:51:54.985738+00:00"
+            "time": "2027-01-02T18:58:50.975121+00:00"
         },
         {
             "symbol": "SOONUSDT",
-            "price": 0.1616,
+            "price": 0.161,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 62.727817884495366,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:51:55.886263+00:00"
+            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:58:51.646041+00:00"
         },
         {
             "symbol": "SOXLUSDT",
-            "price": 30.71,
+            "price": 30.67,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 50.05557975527222,
-            "reason": "buy-side liquidity swept; bearish BOS/CHOCH",
-            "time": "2027-01-02T18:51:56.771794+00:00"
+            "reason": "M5 bearish engulfing; buy-side liquidity swept; bearish BOS/CHOCH",
+            "time": "2027-01-02T18:58:52.309228+00:00"
         },
         {
             "symbol": "SOXSUSDT",
-            "price": 45.72,
+            "price": 45.76,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 50.36641208385543,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:51:57.673783+00:00"
+            "time": "2027-01-02T18:58:52.976888+00:00"
         },
         {
             "symbol": "SOXXUSDT",
-            "price": 131.77,
+            "price": 131.81,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 49.97977096128264,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:51:58.599008+00:00"
+            "time": "2027-01-02T18:58:53.657712+00:00"
         },
         {
             "symbol": "SPACEUSDT",
-            "price": 0.002983,
+            "price": 0.002982,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 67.70322414501345,
             "reason": "M15 volume expansion",
-            "time": "2027-01-02T18:51:59.499951+00:00"
+            "time": "2027-01-02T18:58:54.520288+00:00"
         },
         {
             "symbol": "SPCXUSDT",
-            "price": 150.36,
+            "price": 150.34,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 57.40862778453451,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:00.569084+00:00"
+            "time": "2027-01-02T18:58:55.196786+00:00"
         },
         {
             "symbol": "SPKUSDT",
-            "price": 0.01494,
+            "price": 0.01487,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 59.31618334442237,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:01.579905+00:00"
+            "time": "2027-01-02T18:58:55.877370+00:00"
         },
         {
             "symbol": "SPXUSDT",
-            "price": 0.2598,
+            "price": 0.261,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 57.60619107962973,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:02.627146+00:00"
+            "time": "2027-01-02T18:58:56.670899+00:00"
         },
         {
             "symbol": "SPYUSDT",
-            "price": 714.79,
+            "price": 714.62,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 57.16902836133278,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:03.526803+00:00"
+            "time": "2027-01-02T18:58:57.321307+00:00"
         },
         {
             "symbol": "SQQQUSDT",
-            "price": 43.63,
+            "price": 43.65,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 41.51567619289655,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:04.438993+00:00"
+            "time": "2027-01-02T18:58:57.988821+00:00"
         },
         {
             "symbol": "SSVUSDT",
@@ -3405,7 +3405,7 @@
             "h1_trend": "BEARISH",
             "rsi": 61.512086061938064,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:52:05.385071+00:00"
+            "time": "2027-01-02T18:58:58.735106+00:00"
         },
         {
             "symbol": "STRCUSDT",
@@ -3416,238 +3416,238 @@
             "h1_trend": "BULLISH",
             "rsi": 56.63457549600959,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:52:06.298023+00:00"
+            "time": "2027-01-02T18:58:59.423840+00:00"
         },
         {
             "symbol": "STRKUSDT",
-            "price": 0.07283,
+            "price": 0.0728,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 51.44986242941973,
             "reason": "MACD momentum positive; price inside bullish OB/FVG zone",
-            "time": "2027-01-02T18:52:07.192547+00:00"
+            "time": "2027-01-02T18:59:00.084285+00:00"
         },
         {
             "symbol": "STXUSDT",
-            "price": 0.1658,
+            "price": 0.1657,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 60.12247970776235,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:52:09.160602+00:00"
+            "time": "2027-01-02T18:59:01.558494+00:00"
         },
         {
             "symbol": "SUIUSDT",
-            "price": 0.52,
+            "price": 0.5196,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 56.94325855391014,
-            "reason": "M5 bearish engulfing",
-            "time": "2027-01-02T18:52:10.057010+00:00"
+            "reason": "entry confirmation incomplete",
+            "time": "2027-01-02T18:59:02.229619+00:00"
         },
         {
             "symbol": "SUSDT",
-            "price": 0.02266,
+            "price": 0.02265,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 63.06214898695068,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:52:10.973338+00:00"
+            "time": "2027-01-02T18:59:02.914507+00:00"
         },
         {
             "symbol": "SUSHIUSDT",
-            "price": 0.1241,
+            "price": 0.124,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 62.35345771293272,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:52:11.884595+00:00"
+            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:59:03.612411+00:00"
         },
         {
             "symbol": "SYRUPUSDT",
-            "price": 0.064,
+            "price": 0.06412,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 62.37663705849313,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:52:12.800855+00:00"
+            "time": "2027-01-02T18:59:04.303342+00:00"
         },
         {
             "symbol": "TAOUSDT",
-            "price": 144.11,
+            "price": 144.3,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 50.987279948391695,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:52:13.703601+00:00"
+            "reason": "price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:59:04.970850+00:00"
         },
         {
             "symbol": "THETAUSDT",
-            "price": 0.0876,
+            "price": 0.0877,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 51.654290252858054,
             "reason": "bearish BOS/CHOCH",
-            "time": "2027-01-02T18:52:14.604056+00:00"
+            "time": "2027-01-02T18:59:05.642494+00:00"
         },
         {
             "symbol": "TIAUSDT",
-            "price": 0.238,
+            "price": 0.2376,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 57.307272446455734,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:15.511766+00:00"
+            "time": "2027-01-02T18:59:06.307499+00:00"
         },
         {
             "symbol": "TQQQUSDT",
-            "price": 47.63,
+            "price": 47.6,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 58.66037608827407,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:16.413474+00:00"
+            "time": "2027-01-02T18:59:06.990576+00:00"
         },
         {
             "symbol": "TRBUSDT",
-            "price": 11.8,
+            "price": 11.79,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 62.63864265031143,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:52:17.304146+00:00"
+            "time": "2027-01-02T18:59:07.668186+00:00"
         },
         {
             "symbol": "TRIAUSDT",
-            "price": 0.002717,
+            "price": 0.00271,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 62.352758381920644,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:52:18.256462+00:00"
+            "time": "2027-01-02T18:59:08.330554+00:00"
         },
         {
             "symbol": "TRUMPUSDT",
-            "price": 0.6856,
+            "price": 0.6857,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 53.648321864584474,
             "reason": "bearish BOS/CHOCH; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:52:19.241971+00:00"
+            "time": "2027-01-02T18:59:09.160897+00:00"
         },
         {
             "symbol": "TRUSTUSDT",
-            "price": 0.07063,
+            "price": 0.07024,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 50.452283700510364,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:20.154531+00:00"
+            "time": "2027-01-02T18:59:09.836940+00:00"
         },
         {
             "symbol": "TRUTHUSDT",
-            "price": 0.00466,
+            "price": 0.004654,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 38.26598173551689,
             "reason": "RSI bearish; bearish BOS/CHOCH",
-            "time": "2027-01-02T18:52:21.076333+00:00"
+            "time": "2027-01-02T18:59:10.544934+00:00"
         },
         {
             "symbol": "TRXUSDT",
-            "price": 0.28439,
+            "price": 0.28433,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 61.098041551208304,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:52:21.971445+00:00"
+            "time": "2027-01-02T18:59:11.207620+00:00"
         },
         {
             "symbol": "TSLAUSDT",
-            "price": 389.6,
+            "price": 389.76,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 64.35435325511588,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:22.872151+00:00"
+            "time": "2027-01-02T18:59:11.865490+00:00"
         },
         {
             "symbol": "TSMUSDT",
-            "price": 331.25,
+            "price": 331.29,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 54.75705415077072,
-            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:52:23.893145+00:00"
+            "reason": "price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:59:12.552807+00:00"
         },
         {
             "symbol": "TURBOUSDT",
-            "price": 0.000528,
+            "price": 0.0005276,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 58.44010303699492,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:24.784180+00:00"
+            "time": "2027-01-02T18:59:13.221296+00:00"
         },
         {
             "symbol": "UBUSDT",
-            "price": 0.08766,
+            "price": 0.0878,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 60.12659161394251,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:25.750739+00:00"
+            "time": "2027-01-02T18:59:13.882200+00:00"
         },
         {
             "symbol": "UMAUSDT",
-            "price": 0.2009,
+            "price": 0.2007,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 69.10936744456487,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:52:26.750652+00:00"
+            "time": "2027-01-02T18:59:14.549651+00:00"
         },
         {
             "symbol": "UNITREEUSDT",
@@ -3658,29 +3658,29 @@
             "h1_trend": "BEARISH",
             "rsi": 53.17801527641048,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:52:27.650243+00:00"
+            "time": "2027-01-02T18:59:15.234006+00:00"
         },
         {
             "symbol": "UNIUSDT",
-            "price": 4.409,
+            "price": 4.406,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 53.85923725610866,
             "reason": "MACD momentum positive; bullish BOS/CHOCH",
-            "time": "2027-01-02T18:52:28.679916+00:00"
+            "time": "2027-01-02T18:59:15.900701+00:00"
         },
         {
             "symbol": "UPUSDT",
-            "price": 0.01915,
+            "price": 0.01907,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 48.483302018236635,
             "reason": "bearish BOS/CHOCH",
-            "time": "2027-01-02T18:52:29.623294+00:00"
+            "time": "2027-01-02T18:59:16.652282+00:00"
         },
         {
             "symbol": "US100USDT",
@@ -3691,40 +3691,40 @@
             "h1_trend": "BEARISH",
             "rsi": 58.1404560938575,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:30.710267+00:00"
+            "time": "2027-01-02T18:59:17.436255+00:00"
         },
         {
             "symbol": "USARUSDT",
-            "price": 6.244,
+            "price": 6.246,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 58.14951946085207,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:31.635191+00:00"
+            "time": "2027-01-02T18:59:18.123850+00:00"
         },
         {
             "symbol": "USELESSUSDT",
-            "price": 0.09426,
+            "price": 0.09437,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 59.87652438913209,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:32.524636+00:00"
+            "time": "2027-01-02T18:59:18.805084+00:00"
         },
         {
             "symbol": "USOUSDT",
-            "price": 147.47,
+            "price": 147.84,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 42.42180239500425,
             "reason": "M15 volume expansion; sell-side liquidity swept",
-            "time": "2027-01-02T18:52:33.434762+00:00"
+            "time": "2027-01-02T18:59:19.466862+00:00"
         },
         {
             "symbol": "UVXYUSDT",
@@ -3735,51 +3735,51 @@
             "h1_trend": "BULLISH",
             "rsi": 51.906167233175765,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:34.403044+00:00"
+            "time": "2027-01-02T18:59:20.137117+00:00"
         },
         {
             "symbol": "VIRTUALUSDT",
-            "price": 0.2662,
+            "price": 0.2663,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 58.838577051549464,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:52:35.301130+00:00"
+            "time": "2027-01-02T18:59:20.812643+00:00"
         },
         {
             "symbol": "VVVUSDT",
-            "price": 34.272,
+            "price": 34.452,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 41.366147222506726,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:52:36.202375+00:00"
+            "time": "2027-01-02T18:59:21.476692+00:00"
         },
         {
             "symbol": "WALUSDT",
-            "price": 0.01716,
+            "price": 0.01715,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 56.56301962307246,
             "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:52:37.097032+00:00"
+            "time": "2027-01-02T18:59:22.174673+00:00"
         },
         {
             "symbol": "WCTUSDT",
-            "price": 0.02178,
+            "price": 0.02179,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 54.83648163011722,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:52:37.997115+00:00"
+            "time": "2027-01-02T18:59:22.855593+00:00"
         },
         {
             "symbol": "WDCUSDT",
@@ -3790,128 +3790,95 @@
             "h1_trend": "BEARISH",
             "rsi": 51.394805147931244,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:38.926151+00:00"
+            "time": "2027-01-02T18:59:23.582025+00:00"
         },
         {
             "symbol": "WETUSDT",
-            "price": 0.0362,
+            "price": 0.03611,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 73.4573048009475,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:39.831755+00:00"
+            "time": "2027-01-02T18:59:24.262196+00:00"
         },
         {
             "symbol": "WIFUSDT",
-            "price": 0.1114,
+            "price": 0.1113,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 66.17812642268416,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:52:40.737610+00:00"
+            "time": "2027-01-02T18:59:24.926037+00:00"
         },
         {
             "symbol": "WLDUSDT",
-            "price": 0.222,
+            "price": 0.2217,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 57.92860434440895,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:41.653485+00:00"
+            "time": "2027-01-02T18:59:25.576573+00:00"
         },
         {
             "symbol": "WLFIUSDT",
-            "price": 0.00626,
+            "price": 0.006257,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 60.03196866230581,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:52:42.538313+00:00"
+            "time": "2027-01-02T18:59:26.249916+00:00"
         },
         {
             "symbol": "WOOUSDT",
-            "price": 0.009324,
+            "price": 0.009339,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 72.95466047941117,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:43.450745+00:00"
+            "time": "2027-01-02T18:59:26.935393+00:00"
         },
         {
             "symbol": "WUSDT",
-            "price": 0.0057,
+            "price": 0.005692,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 54.9913872932825,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:52:44.360769+00:00"
-        },
-        {
-            "symbol": "XAGUSDT",
-            "price": 41.94,
-            "signal": "HOLD",
-            "score": 0,
-            "h4_trend": "BEARISH",
-            "h1_trend": "BULLISH",
-            "rsi": 51.863860363955574,
-            "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:45.255924+00:00"
-        },
-        {
-            "symbol": "XAUUSDT",
-            "price": 3560.6,
-            "signal": "HOLD",
-            "score": 0,
-            "h4_trend": "BEARISH",
-            "h1_trend": "BEARISH",
-            "rsi": 48.53692992545858,
-            "reason": "M15 volume expansion",
-            "time": "2027-01-02T18:52:46.168317+00:00"
-        },
-        {
-            "symbol": "XCUUSDT",
-            "price": 5.9921,
-            "signal": "HOLD",
-            "score": 0,
-            "h4_trend": "BULLISH",
-            "h1_trend": "BULLISH",
-            "rsi": 52.186336113455276,
-            "reason": "MACD momentum positive; M15 volume expansion; price inside bullish OB/FVG zone",
-            "time": "2027-01-02T18:52:47.084185+00:00"
+            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:59:27.604821+00:00"
         },
         {
             "symbol": "XDPUSDT",
-            "price": 0.012574,
+            "price": 0.012599,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 63.36212290584141,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:47.993304+00:00"
+            "time": "2027-01-02T18:59:28.304778+00:00"
         },
         {
             "symbol": "XIAOMIUSDT",
-            "price": 3.065,
+            "price": 3.066,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 54.45092894140202,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:52:48.902191+00:00"
+            "time": "2027-01-02T18:59:28.971982+00:00"
         },
         {
             "symbol": "XLEUSDT",
@@ -3922,73 +3889,62 @@
             "h1_trend": "BULLISH",
             "rsi": 60.38040850875087,
             "reason": "RSI bullish; M15 volume expansion; bullish BOS/CHOCH",
-            "time": "2027-01-02T18:52:49.818935+00:00"
+            "time": "2027-01-02T18:59:29.661558+00:00"
         },
         {
             "symbol": "XLMUSDT",
-            "price": 0.10268,
+            "price": 0.10258,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 57.22824498693243,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:52:50.727182+00:00"
+            "reason": "entry confirmation incomplete",
+            "time": "2027-01-02T18:59:30.330264+00:00"
         },
         {
             "symbol": "XPLUSDT",
-            "price": 0.02272,
+            "price": 0.02269,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 57.25646411439602,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:52:51.620408+00:00"
-        },
-        {
-            "symbol": "XPTUSDT",
-            "price": 1437.6,
-            "signal": "HOLD",
-            "score": 0,
-            "h4_trend": "BULLISH",
-            "h1_trend": "BULLISH",
-            "rsi": 51.6035928883,
-            "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:52:52.520466+00:00"
+            "time": "2027-01-02T18:59:30.993950+00:00"
         },
         {
             "symbol": "XRPUSDT",
-            "price": 0.7215,
+            "price": 0.721,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 59.64775847269717,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:52:53.419041+00:00"
+            "reason": "M5 bearish engulfing; price inside bearish OB/FVG zone",
+            "time": "2027-01-02T18:59:31.658644+00:00"
         },
         {
             "symbol": "XTZUSDT",
-            "price": 0.1911,
+            "price": 0.191,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 57.942363272502845,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:54.385424+00:00"
+            "time": "2027-01-02T18:59:32.355097+00:00"
         },
         {
             "symbol": "YBUSDT",
-            "price": 0.06764,
+            "price": 0.06771,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 57.44719378616908,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:52:55.337391+00:00"
+            "time": "2027-01-02T18:59:33.031999+00:00"
         },
         {
             "symbol": "YFIUSDT",
@@ -3999,84 +3955,84 @@
             "h1_trend": "BEARISH",
             "rsi": 60.975666088631726,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:52:56.568832+00:00"
+            "time": "2027-01-02T18:59:33.702484+00:00"
         },
         {
             "symbol": "YGGUSDT",
-            "price": 0.01791,
+            "price": 0.01788,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 53.61081468370267,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:57.464374+00:00"
+            "time": "2027-01-02T18:59:34.388477+00:00"
         },
         {
             "symbol": "ZAMAUSDT",
-            "price": 0.0334,
+            "price": 0.03346,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 54.124383610744424,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:58.380166+00:00"
+            "time": "2027-01-02T18:59:35.064220+00:00"
         },
         {
             "symbol": "ZBTUSDT",
-            "price": 0.05256,
+            "price": 0.05251,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 55.796759397290465,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:52:59.373972+00:00"
+            "time": "2027-01-02T18:59:35.752086+00:00"
         },
         {
             "symbol": "ZECUSDT",
-            "price": 924.16,
+            "price": 925.18,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 59.07693123705352,
             "reason": "RSI bullish; MACD momentum positive; bullish BOS/CHOCH",
-            "time": "2027-01-02T18:53:00.247264+00:00"
+            "time": "2027-01-02T18:59:36.413691+00:00"
         },
         {
             "symbol": "ZENUSDT",
-            "price": 3.559,
+            "price": 3.557,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BULLISH",
             "rsi": 56.35166018807026,
             "reason": "H1 market structure disagrees with higher timeframe",
-            "time": "2027-01-02T18:53:01.178772+00:00"
+            "time": "2027-01-02T18:59:37.245120+00:00"
         },
         {
             "symbol": "ZETAUSDT",
-            "price": 0.02191,
+            "price": 0.02186,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 69.61802945700967,
-            "reason": "entry confirmation incomplete",
-            "time": "2027-01-02T18:53:02.107099+00:00"
+            "reason": "M5 bearish engulfing",
+            "time": "2027-01-02T18:59:37.937764+00:00"
         },
         {
             "symbol": "ZHIPUUSDT",
-            "price": 41.01,
+            "price": 40.98,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 50.53975388491958,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:53:03.038467+00:00"
+            "reason": "entry confirmation incomplete",
+            "time": "2027-01-02T18:59:38.628828+00:00"
         },
         {
             "symbol": "ZHONGJIUSDT",
@@ -4087,633 +4043,633 @@
             "h1_trend": "BEARISH",
             "rsi": 49.4192883419239,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:53:03.930188+00:00"
+            "time": "2027-01-02T18:59:39.300434+00:00"
         },
         {
             "symbol": "ZILUSDT",
-            "price": 0.000873,
+            "price": 0.000872,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BULLISH",
             "h1_trend": "BEARISH",
             "rsi": 62.642326786968816,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:53:04.820345+00:00"
+            "time": "2027-01-02T18:59:40.099105+00:00"
         },
         {
             "symbol": "ZKPUSDT",
-            "price": 0.02286,
+            "price": 0.02282,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 57.18554986320822,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:53:05.801006+00:00"
+            "time": "2027-01-02T18:59:41.016087+00:00"
         },
         {
             "symbol": "ZKUSDT",
-            "price": 0.006271,
+            "price": 0.006264,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BULLISH",
             "rsi": 64.70105132301548,
             "reason": "H4/H1 trend disagreement",
-            "time": "2027-01-02T18:53:06.734781+00:00"
+            "time": "2027-01-02T18:59:41.706938+00:00"
         },
         {
             "symbol": "ZORAUSDT",
-            "price": 0.003404,
+            "price": 0.003405,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 56.446102619165636,
             "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:53:07.640877+00:00"
+            "time": "2027-01-02T18:59:42.366362+00:00"
         },
         {
             "symbol": "ZROUSDT",
-            "price": 0.5398,
+            "price": 0.5397,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 57.60770463778882,
             "reason": "M15 volume expansion; price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:53:08.533782+00:00"
+            "time": "2027-01-02T18:59:43.044687+00:00"
         },
         {
             "symbol": "ZRXUSDT",
-            "price": 0.06082,
+            "price": 0.06068,
             "signal": "HOLD",
             "score": 0,
             "h4_trend": "BEARISH",
             "h1_trend": "BEARISH",
             "rsi": 59.34363099034763,
-            "reason": "price inside bearish OB/FVG zone",
-            "time": "2027-01-02T18:53:09.487811+00:00"
+            "reason": "entry confirmation incomplete",
+            "time": "2027-01-02T18:59:43.722428+00:00"
         }
     ],
     "agent_activity": [
         {
-            "time": "2027-01-02T18:51:59.500048+00:00",
+            "time": "2027-01-02T18:58:51.646134+00:00",
+            "agent": "Signals",
+            "message": "SOONUSDT: HOLD score 0; M5 bearish engulfing; price inside bearish OB/FVG zone",
+            "level": "info",
+            "symbol": "SOONUSDT"
+        },
+        {
+            "time": "2027-01-02T18:58:52.309326+00:00",
+            "agent": "Signals",
+            "message": "SOXLUSDT: HOLD score 0; M5 bearish engulfing; buy-side liquidity swept",
+            "level": "info",
+            "symbol": "SOXLUSDT"
+        },
+        {
+            "time": "2027-01-02T18:58:52.976998+00:00",
+            "agent": "Signals",
+            "message": "SOXSUSDT: HOLD score 0; H4/H1 trend disagreement",
+            "level": "info",
+            "symbol": "SOXSUSDT"
+        },
+        {
+            "time": "2027-01-02T18:58:53.657801+00:00",
+            "agent": "Signals",
+            "message": "SOXXUSDT: HOLD score 0; H4/H1 trend disagreement",
+            "level": "info",
+            "symbol": "SOXXUSDT"
+        },
+        {
+            "time": "2027-01-02T18:58:54.520392+00:00",
             "agent": "Signals",
             "message": "SPACEUSDT: HOLD score 0; M15 volume expansion",
             "level": "info",
             "symbol": "SPACEUSDT"
         },
         {
-            "time": "2027-01-02T18:52:00.569184+00:00",
+            "time": "2027-01-02T18:58:55.196887+00:00",
             "agent": "Signals",
             "message": "SPCXUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "SPCXUSDT"
         },
         {
-            "time": "2027-01-02T18:52:01.580009+00:00",
+            "time": "2027-01-02T18:58:55.877477+00:00",
             "agent": "Signals",
             "message": "SPKUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "SPKUSDT"
         },
         {
-            "time": "2027-01-02T18:52:02.627241+00:00",
+            "time": "2027-01-02T18:58:56.670998+00:00",
             "agent": "Signals",
             "message": "SPXUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "SPXUSDT"
         },
         {
-            "time": "2027-01-02T18:52:03.526898+00:00",
+            "time": "2027-01-02T18:58:57.321402+00:00",
             "agent": "Signals",
             "message": "SPYUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "SPYUSDT"
         },
         {
-            "time": "2027-01-02T18:52:04.439091+00:00",
+            "time": "2027-01-02T18:58:57.988922+00:00",
             "agent": "Signals",
             "message": "SQQQUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "SQQQUSDT"
         },
         {
-            "time": "2027-01-02T18:52:05.385165+00:00",
+            "time": "2027-01-02T18:58:58.735195+00:00",
             "agent": "Signals",
             "message": "SSVUSDT: HOLD score 0; H1 market structure disagrees with higher timeframe",
             "level": "info",
             "symbol": "SSVUSDT"
         },
         {
-            "time": "2027-01-02T18:52:06.298121+00:00",
+            "time": "2027-01-02T18:58:59.423940+00:00",
             "agent": "Signals",
             "message": "STRCUSDT: HOLD score 0; H1 market structure disagrees with higher timeframe",
             "level": "info",
             "symbol": "STRCUSDT"
         },
         {
-            "time": "2027-01-02T18:52:07.192644+00:00",
+            "time": "2027-01-02T18:59:00.084388+00:00",
             "agent": "Signals",
             "message": "STRKUSDT: HOLD score 0; MACD momentum positive; price inside bullish OB/FVG zone",
             "level": "info",
             "symbol": "STRKUSDT"
         },
         {
-            "time": "2027-01-02T18:52:09.160708+00:00",
+            "time": "2027-01-02T18:59:01.558585+00:00",
             "agent": "Signals",
             "message": "STXUSDT: HOLD score 0; price inside bearish OB/FVG zone",
             "level": "info",
             "symbol": "STXUSDT"
         },
         {
-            "time": "2027-01-02T18:52:10.057098+00:00",
+            "time": "2027-01-02T18:59:02.229708+00:00",
             "agent": "Signals",
-            "message": "SUIUSDT: HOLD score 0; M5 bearish engulfing",
+            "message": "SUIUSDT: HOLD score 0; entry confirmation incomplete",
             "level": "info",
             "symbol": "SUIUSDT"
         },
         {
-            "time": "2027-01-02T18:52:10.973445+00:00",
+            "time": "2027-01-02T18:59:02.914605+00:00",
             "agent": "Signals",
             "message": "SUSDT: HOLD score 0; entry confirmation incomplete",
             "level": "info",
             "symbol": "SUSDT"
         },
         {
-            "time": "2027-01-02T18:52:11.884687+00:00",
+            "time": "2027-01-02T18:59:03.612514+00:00",
             "agent": "Signals",
-            "message": "SUSHIUSDT: HOLD score 0; price inside bearish OB/FVG zone",
+            "message": "SUSHIUSDT: HOLD score 0; M5 bearish engulfing; price inside bearish OB/FVG zone",
             "level": "info",
             "symbol": "SUSHIUSDT"
         },
         {
-            "time": "2027-01-02T18:52:12.800957+00:00",
+            "time": "2027-01-02T18:59:04.303444+00:00",
             "agent": "Signals",
             "message": "SYRUPUSDT: HOLD score 0; price inside bearish OB/FVG zone",
             "level": "info",
             "symbol": "SYRUPUSDT"
         },
         {
-            "time": "2027-01-02T18:52:13.703701+00:00",
+            "time": "2027-01-02T18:59:04.970956+00:00",
             "agent": "Signals",
-            "message": "TAOUSDT: HOLD score 0; entry confirmation incomplete",
+            "message": "TAOUSDT: HOLD score 0; price inside bearish OB/FVG zone",
             "level": "info",
             "symbol": "TAOUSDT"
         },
         {
-            "time": "2027-01-02T18:52:14.604147+00:00",
+            "time": "2027-01-02T18:59:05.642586+00:00",
             "agent": "Signals",
             "message": "THETAUSDT: HOLD score 0; bearish BOS/CHOCH",
             "level": "info",
             "symbol": "THETAUSDT"
         },
         {
-            "time": "2027-01-02T18:52:15.511854+00:00",
+            "time": "2027-01-02T18:59:06.307584+00:00",
             "agent": "Signals",
             "message": "TIAUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "TIAUSDT"
         },
         {
-            "time": "2027-01-02T18:52:16.413566+00:00",
+            "time": "2027-01-02T18:59:06.990667+00:00",
             "agent": "Signals",
             "message": "TQQQUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "TQQQUSDT"
         },
         {
-            "time": "2027-01-02T18:52:17.304238+00:00",
+            "time": "2027-01-02T18:59:07.668270+00:00",
             "agent": "Signals",
             "message": "TRBUSDT: HOLD score 0; price inside bearish OB/FVG zone",
             "level": "info",
             "symbol": "TRBUSDT"
         },
         {
-            "time": "2027-01-02T18:52:18.256552+00:00",
+            "time": "2027-01-02T18:59:08.330650+00:00",
             "agent": "Signals",
             "message": "TRIAUSDT: HOLD score 0; H1 market structure disagrees with higher timeframe",
             "level": "info",
             "symbol": "TRIAUSDT"
         },
         {
-            "time": "2027-01-02T18:52:19.242071+00:00",
+            "time": "2027-01-02T18:59:09.160994+00:00",
             "agent": "Signals",
             "message": "TRUMPUSDT: HOLD score 0; bearish BOS/CHOCH; price inside bearish OB/FVG zone",
             "level": "info",
             "symbol": "TRUMPUSDT"
         },
         {
-            "time": "2027-01-02T18:52:20.154624+00:00",
+            "time": "2027-01-02T18:59:09.837034+00:00",
             "agent": "Signals",
             "message": "TRUSTUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "TRUSTUSDT"
         },
         {
-            "time": "2027-01-02T18:52:21.076427+00:00",
+            "time": "2027-01-02T18:59:10.545036+00:00",
             "agent": "Signals",
             "message": "TRUTHUSDT: HOLD score 0; RSI bearish; bearish BOS/CHOCH",
             "level": "info",
             "symbol": "TRUTHUSDT"
         },
         {
-            "time": "2027-01-02T18:52:21.971547+00:00",
+            "time": "2027-01-02T18:59:11.207722+00:00",
             "agent": "Signals",
             "message": "TRXUSDT: HOLD score 0; price inside bearish OB/FVG zone",
             "level": "info",
             "symbol": "TRXUSDT"
         },
         {
-            "time": "2027-01-02T18:52:22.872249+00:00",
+            "time": "2027-01-02T18:59:11.865622+00:00",
             "agent": "Signals",
             "message": "TSLAUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "TSLAUSDT"
         },
         {
-            "time": "2027-01-02T18:52:23.893235+00:00",
+            "time": "2027-01-02T18:59:12.552921+00:00",
             "agent": "Signals",
-            "message": "TSMUSDT: HOLD score 0; M5 bearish engulfing; price inside bearish OB/FVG zone",
+            "message": "TSMUSDT: HOLD score 0; price inside bearish OB/FVG zone",
             "level": "info",
             "symbol": "TSMUSDT"
         },
         {
-            "time": "2027-01-02T18:52:24.784276+00:00",
+            "time": "2027-01-02T18:59:13.221426+00:00",
             "agent": "Signals",
             "message": "TURBOUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "TURBOUSDT"
         },
         {
-            "time": "2027-01-02T18:52:25.750852+00:00",
+            "time": "2027-01-02T18:59:13.882306+00:00",
             "agent": "Signals",
             "message": "UBUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "UBUSDT"
         },
         {
-            "time": "2027-01-02T18:52:26.750757+00:00",
+            "time": "2027-01-02T18:59:14.549768+00:00",
             "agent": "Signals",
             "message": "UMAUSDT: HOLD score 0; entry confirmation incomplete",
             "level": "info",
             "symbol": "UMAUSDT"
         },
         {
-            "time": "2027-01-02T18:52:27.650342+00:00",
+            "time": "2027-01-02T18:59:15.234129+00:00",
             "agent": "Signals",
             "message": "UNITREEUSDT: HOLD score 0; entry confirmation incomplete",
             "level": "info",
             "symbol": "UNITREEUSDT"
         },
         {
-            "time": "2027-01-02T18:52:28.680010+00:00",
+            "time": "2027-01-02T18:59:15.900819+00:00",
             "agent": "Signals",
             "message": "UNIUSDT: HOLD score 0; MACD momentum positive; bullish BOS/CHOCH",
             "level": "info",
             "symbol": "UNIUSDT"
         },
         {
-            "time": "2027-01-02T18:52:29.623390+00:00",
+            "time": "2027-01-02T18:59:16.652403+00:00",
             "agent": "Signals",
             "message": "UPUSDT: HOLD score 0; bearish BOS/CHOCH",
             "level": "info",
             "symbol": "UPUSDT"
         },
         {
-            "time": "2027-01-02T18:52:30.710359+00:00",
+            "time": "2027-01-02T18:59:17.436382+00:00",
             "agent": "Signals",
             "message": "US100USDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "US100USDT"
         },
         {
-            "time": "2027-01-02T18:52:31.635292+00:00",
+            "time": "2027-01-02T18:59:18.123984+00:00",
             "agent": "Signals",
             "message": "USARUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "USARUSDT"
         },
         {
-            "time": "2027-01-02T18:52:32.524734+00:00",
+            "time": "2027-01-02T18:59:18.805196+00:00",
             "agent": "Signals",
             "message": "USELESSUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "USELESSUSDT"
         },
         {
-            "time": "2027-01-02T18:52:33.434859+00:00",
+            "time": "2027-01-02T18:59:19.466969+00:00",
             "agent": "Signals",
             "message": "USOUSDT: HOLD score 0; M15 volume expansion; sell-side liquidity swept",
             "level": "info",
             "symbol": "USOUSDT"
         },
         {
-            "time": "2027-01-02T18:52:34.403146+00:00",
+            "time": "2027-01-02T18:59:20.137243+00:00",
             "agent": "Signals",
             "message": "UVXYUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "UVXYUSDT"
         },
         {
-            "time": "2027-01-02T18:52:35.301226+00:00",
+            "time": "2027-01-02T18:59:20.812758+00:00",
             "agent": "Signals",
             "message": "VIRTUALUSDT: HOLD score 0; entry confirmation incomplete",
             "level": "info",
             "symbol": "VIRTUALUSDT"
         },
         {
-            "time": "2027-01-02T18:52:36.202474+00:00",
+            "time": "2027-01-02T18:59:21.476805+00:00",
             "agent": "Signals",
             "message": "VVVUSDT: HOLD score 0; H1 market structure disagrees with higher timeframe",
             "level": "info",
             "symbol": "VVVUSDT"
         },
         {
-            "time": "2027-01-02T18:52:37.097127+00:00",
+            "time": "2027-01-02T18:59:22.174790+00:00",
             "agent": "Signals",
             "message": "WALUSDT: HOLD score 0; entry confirmation incomplete",
             "level": "info",
             "symbol": "WALUSDT"
         },
         {
-            "time": "2027-01-02T18:52:37.997216+00:00",
+            "time": "2027-01-02T18:59:22.855702+00:00",
             "agent": "Signals",
             "message": "WCTUSDT: HOLD score 0; price inside bearish OB/FVG zone",
             "level": "info",
             "symbol": "WCTUSDT"
         },
         {
-            "time": "2027-01-02T18:52:38.926237+00:00",
+            "time": "2027-01-02T18:59:23.582138+00:00",
             "agent": "Signals",
             "message": "WDCUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "WDCUSDT"
         },
         {
-            "time": "2027-01-02T18:52:39.831847+00:00",
+            "time": "2027-01-02T18:59:24.262321+00:00",
             "agent": "Signals",
             "message": "WETUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "WETUSDT"
         },
         {
-            "time": "2027-01-02T18:52:40.737705+00:00",
+            "time": "2027-01-02T18:59:24.926142+00:00",
             "agent": "Signals",
             "message": "WIFUSDT: HOLD score 0; price inside bearish OB/FVG zone",
             "level": "info",
             "symbol": "WIFUSDT"
         },
         {
-            "time": "2027-01-02T18:52:41.653589+00:00",
+            "time": "2027-01-02T18:59:25.576668+00:00",
             "agent": "Signals",
             "message": "WLDUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "WLDUSDT"
         },
         {
-            "time": "2027-01-02T18:52:42.538414+00:00",
+            "time": "2027-01-02T18:59:26.250040+00:00",
             "agent": "Signals",
             "message": "WLFIUSDT: HOLD score 0; price inside bearish OB/FVG zone",
             "level": "info",
             "symbol": "WLFIUSDT"
         },
         {
-            "time": "2027-01-02T18:52:43.450849+00:00",
+            "time": "2027-01-02T18:59:26.935536+00:00",
             "agent": "Signals",
             "message": "WOOUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "WOOUSDT"
         },
         {
-            "time": "2027-01-02T18:52:44.360865+00:00",
+            "time": "2027-01-02T18:59:27.604921+00:00",
             "agent": "Signals",
-            "message": "WUSDT: HOLD score 0; price inside bearish OB/FVG zone",
+            "message": "WUSDT: HOLD score 0; M5 bearish engulfing; price inside bearish OB/FVG zone",
             "level": "info",
             "symbol": "WUSDT"
         },
         {
-            "time": "2027-01-02T18:52:45.256021+00:00",
-            "agent": "Signals",
-            "message": "XAGUSDT: HOLD score 0; H4/H1 trend disagreement",
-            "level": "info",
-            "symbol": "XAGUSDT"
-        },
-        {
-            "time": "2027-01-02T18:52:46.168411+00:00",
-            "agent": "Signals",
-            "message": "XAUUSDT: HOLD score 0; M15 volume expansion",
-            "level": "info",
-            "symbol": "XAUUSDT"
-        },
-        {
-            "time": "2027-01-02T18:52:47.084285+00:00",
-            "agent": "Signals",
-            "message": "XCUUSDT: HOLD score 0; MACD momentum positive; M15 volume expansion",
-            "level": "info",
-            "symbol": "XCUUSDT"
-        },
-        {
-            "time": "2027-01-02T18:52:47.993399+00:00",
+            "time": "2027-01-02T18:59:28.304869+00:00",
             "agent": "Signals",
             "message": "XDPUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "XDPUSDT"
         },
         {
-            "time": "2027-01-02T18:52:48.902286+00:00",
+            "time": "2027-01-02T18:59:28.972089+00:00",
             "agent": "Signals",
             "message": "XIAOMIUSDT: HOLD score 0; price inside bearish OB/FVG zone",
             "level": "info",
             "symbol": "XIAOMIUSDT"
         },
         {
-            "time": "2027-01-02T18:52:49.819016+00:00",
+            "time": "2027-01-02T18:59:29.661660+00:00",
             "agent": "Signals",
             "message": "XLEUSDT: HOLD score 0; RSI bullish; M15 volume expansion",
             "level": "info",
             "symbol": "XLEUSDT"
         },
         {
-            "time": "2027-01-02T18:52:50.727261+00:00",
+            "time": "2027-01-02T18:59:30.330372+00:00",
             "agent": "Signals",
-            "message": "XLMUSDT: HOLD score 0; price inside bearish OB/FVG zone",
+            "message": "XLMUSDT: HOLD score 0; entry confirmation incomplete",
             "level": "info",
             "symbol": "XLMUSDT"
         },
         {
-            "time": "2027-01-02T18:52:51.620487+00:00",
+            "time": "2027-01-02T18:59:30.994055+00:00",
             "agent": "Signals",
             "message": "XPLUSDT: HOLD score 0; price inside bearish OB/FVG zone",
             "level": "info",
             "symbol": "XPLUSDT"
         },
         {
-            "time": "2027-01-02T18:52:52.520573+00:00",
+            "time": "2027-01-02T18:59:31.658750+00:00",
             "agent": "Signals",
-            "message": "XPTUSDT: HOLD score 0; H1 market structure disagrees with higher timeframe",
-            "level": "info",
-            "symbol": "XPTUSDT"
-        },
-        {
-            "time": "2027-01-02T18:52:53.419140+00:00",
-            "agent": "Signals",
-            "message": "XRPUSDT: HOLD score 0; price inside bearish OB/FVG zone",
+            "message": "XRPUSDT: HOLD score 0; M5 bearish engulfing; price inside bearish OB/FVG zone",
             "level": "info",
             "symbol": "XRPUSDT"
         },
         {
-            "time": "2027-01-02T18:52:54.385515+00:00",
+            "time": "2027-01-02T18:59:32.355193+00:00",
             "agent": "Signals",
             "message": "XTZUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "XTZUSDT"
         },
         {
-            "time": "2027-01-02T18:52:55.337483+00:00",
+            "time": "2027-01-02T18:59:33.032115+00:00",
             "agent": "Signals",
             "message": "YBUSDT: HOLD score 0; H1 market structure disagrees with higher timeframe",
             "level": "info",
             "symbol": "YBUSDT"
         },
         {
-            "time": "2027-01-02T18:52:56.568935+00:00",
+            "time": "2027-01-02T18:59:33.702608+00:00",
             "agent": "Signals",
             "message": "YFIUSDT: HOLD score 0; price inside bearish OB/FVG zone",
             "level": "info",
             "symbol": "YFIUSDT"
         },
         {
-            "time": "2027-01-02T18:52:57.464467+00:00",
+            "time": "2027-01-02T18:59:34.388608+00:00",
             "agent": "Signals",
             "message": "YGGUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "YGGUSDT"
         },
         {
-            "time": "2027-01-02T18:52:58.380262+00:00",
+            "time": "2027-01-02T18:59:35.064351+00:00",
             "agent": "Signals",
             "message": "ZAMAUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "ZAMAUSDT"
         },
         {
-            "time": "2027-01-02T18:52:59.374050+00:00",
+            "time": "2027-01-02T18:59:35.752175+00:00",
             "agent": "Signals",
             "message": "ZBTUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "ZBTUSDT"
         },
         {
-            "time": "2027-01-02T18:53:00.247344+00:00",
+            "time": "2027-01-02T18:59:36.413775+00:00",
             "agent": "Signals",
             "message": "ZECUSDT: HOLD score 0; RSI bullish; MACD momentum positive",
             "level": "info",
             "symbol": "ZECUSDT"
         },
         {
-            "time": "2027-01-02T18:53:01.178854+00:00",
+            "time": "2027-01-02T18:59:37.245230+00:00",
             "agent": "Signals",
             "message": "ZENUSDT: HOLD score 0; H1 market structure disagrees with higher timeframe",
             "level": "info",
             "symbol": "ZENUSDT"
         },
         {
-            "time": "2027-01-02T18:53:02.107177+00:00",
+            "time": "2027-01-02T18:59:37.937870+00:00",
             "agent": "Signals",
-            "message": "ZETAUSDT: HOLD score 0; entry confirmation incomplete",
+            "message": "ZETAUSDT: HOLD score 0; M5 bearish engulfing",
             "level": "info",
             "symbol": "ZETAUSDT"
         },
         {
-            "time": "2027-01-02T18:53:03.038547+00:00",
+            "time": "2027-01-02T18:59:38.628915+00:00",
             "agent": "Signals",
-            "message": "ZHIPUUSDT: HOLD score 0; price inside bearish OB/FVG zone",
+            "message": "ZHIPUUSDT: HOLD score 0; entry confirmation incomplete",
             "level": "info",
             "symbol": "ZHIPUUSDT"
         },
         {
-            "time": "2027-01-02T18:53:03.930271+00:00",
+            "time": "2027-01-02T18:59:39.300545+00:00",
             "agent": "Signals",
             "message": "ZHONGJIUSDT: HOLD score 0; price inside bearish OB/FVG zone",
             "level": "info",
             "symbol": "ZHONGJIUSDT"
         },
         {
-            "time": "2027-01-02T18:53:04.820424+00:00",
+            "time": "2027-01-02T18:59:40.099207+00:00",
             "agent": "Signals",
             "message": "ZILUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "ZILUSDT"
         },
         {
-            "time": "2027-01-02T18:53:05.801086+00:00",
+            "time": "2027-01-02T18:59:41.016187+00:00",
             "agent": "Signals",
             "message": "ZKPUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "ZKPUSDT"
         },
         {
-            "time": "2027-01-02T18:53:06.734862+00:00",
+            "time": "2027-01-02T18:59:41.707044+00:00",
             "agent": "Signals",
             "message": "ZKUSDT: HOLD score 0; H4/H1 trend disagreement",
             "level": "info",
             "symbol": "ZKUSDT"
         },
         {
-            "time": "2027-01-02T18:53:07.640954+00:00",
+            "time": "2027-01-02T18:59:42.366497+00:00",
             "agent": "Signals",
             "message": "ZORAUSDT: HOLD score 0; price inside bearish OB/FVG zone",
             "level": "info",
             "symbol": "ZORAUSDT"
         },
         {
-            "time": "2027-01-02T18:53:08.533858+00:00",
+            "time": "2027-01-02T18:59:43.044786+00:00",
             "agent": "Signals",
             "message": "ZROUSDT: HOLD score 0; M15 volume expansion; price inside bearish OB/FVG zone",
             "level": "info",
             "symbol": "ZROUSDT"
         },
         {
-            "time": "2027-01-02T18:53:09.487888+00:00",
+            "time": "2027-01-02T18:59:43.722549+00:00",
             "agent": "Signals",
-            "message": "ZRXUSDT: HOLD score 0; price inside bearish OB/FVG zone",
+            "message": "ZRXUSDT: HOLD score 0; entry confirmation incomplete",
             "level": "info",
             "symbol": "ZRXUSDT"
         },
         {
-            "time": "2027-01-02T18:53:09.638026+00:00",
+            "time": "2027-01-02T18:59:43.872703+00:00",
             "agent": "Research",
-            "message": "Research completed for 357 markets with usable multi-timeframe data.",
+            "message": "Research completed for 353 markets with usable multi-timeframe data.",
             "level": "info",
             "symbol": null
         },
         {
-            "time": "2027-01-02T18:53:09.638181+00:00",
+            "time": "2027-01-02T18:59:43.872906+00:00",
             "agent": "Trade",
             "message": "Managed 2 open paper positions.",
             "level": "info",
             "symbol": null
         },
         {
-            "time": "2027-01-02T18:53:09.638274+00:00",
+            "time": "2027-01-02T18:59:43.873084+00:00",
             "agent": "Sizing",
             "message": "Risk sizing reviewed 0 eligible setup(s); position cap and TP/SL rules applied.",
             "level": "info",
             "symbol": null
         },
         {
-            "time": "2027-01-02T18:53:09.638281+00:00",
+            "time": "2027-01-02T18:59:43.873106+00:00",
             "agent": "Orders",
             "message": "Paper-only order stage complete; 0 new position(s) opened this cycle.",
             "level": "info",
             "symbol": null
         },
         {
-            "time": "2027-01-02T18:53:09.638312+00:00",
+            "time": "2027-01-02T18:59:43.873201+00:00",
             "agent": "Reports",
-            "message": "Cycle report: 357 markets analyzed, 0 signals, 0 new positions; daily guard CLEAR.",
+            "message": "Cycle report: 353 markets analyzed, 0 signals, 0 new positions; daily guard CLEAR.",
             "level": "info",
             "symbol": null
         }
