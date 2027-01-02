@@ -524,6 +524,13 @@ def open_position(data, result, config):
         )
 
 
+def add_activity(data, agent, message, level="info", symbol=None):
+    """Persist truthful agent events from the current paper-trading cycle."""
+    events = data.setdefault("agent_activity", [])
+    events.append({"time": now(), "agent": agent, "message": str(message)[:240], "level": level, "symbol": symbol})
+    data["agent_activity"] = events[-80:]
+
+
 def run_cycle():
     global _ACTIVE_CONFIG
     config = load_config()
@@ -535,6 +542,8 @@ def run_cycle():
     data = load_data(config)
     data.pop("last_error", None)
     data["market_data_provider"] = config_provider().upper()
+    data["scanner_results"] = []
+    add_activity(data, "Prices", "Connecting to OKX and loading USDT perpetual markets.")
 
     print("=" * 50)
     print("BYBIT CRYPTO FUTURES AI BOT V2.0")
@@ -563,6 +572,8 @@ def run_cycle():
 
     print("ALL USDT PERPETUAL SYMBOLS:", len(symbols))
     print("PASSING TURNOVER FILTER:", len(candidates))
+    add_activity(data, "Prices", f"Loaded {len(symbols)} markets; {len(candidates)} passed turnover filter.")
+    add_activity(data, "Research", "Beginning H4, H1, M15 and M5 analysis.")
 
     results = []
 
@@ -577,6 +588,7 @@ def run_cycle():
             if result:
                 result["turnover_24h_usd"] = turnover
                 results.append(result)
+                data["scanner_results"].append({"symbol": symbol, "price": result["price"], "signal": result["signal"], "score": result["score"], "h4_trend": result["h4_trend"], "h1_trend": result["h1_trend"], "rsi": result["rsi"], "reason": "; ".join(result["reasons"][:3]) or "Entry confirmation incomplete", "time": now()})
 
                 print(
                     f"[{index}/{len(candidates)}]",
@@ -590,6 +602,7 @@ def run_cycle():
                     "| MACD:", round(result["macd_histogram"], 6),
                     "| SIGNAL:", result["signal"]
                 )
+                add_activity(data, "Signals", symbol + ": " + result["signal"] + " score " + str(result["score"]) + "; " + ("; ".join(result["reasons"][:2]) or "confirmation incomplete"), "success" if result["signal"] in ("BUY", "SELL") else "info", symbol)
 
         except (
             requests.RequestException,
@@ -599,10 +612,13 @@ def run_cycle():
             RuntimeError
         ) as error:
             print("DATA ERROR:", symbol, str(error))
+            add_activity(data, "Prices", symbol + ": data/analyzer error: " + str(error), "warning", symbol)
 
         time.sleep(REQUEST_DELAY)
 
+    add_activity(data, "Research", "Research completed for " + str(len(results)) + " markets with usable multi-timeframe data.")
     manage_positions(data, results)
+    add_activity(data, "Trade", "Managed " + str(len(data["positions"])) + " open paper positions.")
 
     # Daily equity baseline is persisted in UTC. Existing positions continue
     # to be managed even when the daily loss circuit breaker blocks new entries.
@@ -642,6 +658,7 @@ def run_cycle():
         reverse=True
     )
     print("RANKED ELIGIBLE ENTRIES:", len(ranked_entries))
+    add_activity(data, "Sizing", "Risk sizing reviewed " + str(len(ranked_entries)) + " eligible setup(s); position cap and TP/SL rules applied.")
     for rank, item in enumerate(ranked_entries[:10], 1):
         print(
             "TOP SETUP", rank, item["symbol"],
@@ -657,12 +674,14 @@ def run_cycle():
         print("Daily loss limit reached; no new paper positions will be opened.")
     opened_count = len(data["positions"]) - opened_before
 
+    add_activity(data, "Orders", "Paper-only order stage complete; " + str(opened_count) + " new position(s) opened this cycle.")
     report = ReportsAgent.snapshot(
         data, len(results),
         sum(1 for item in results if item["signal"] in ("BUY", "SELL")),
         opened_count
     )
     data["latest_report"] = report
+    add_activity(data, "Reports", "Cycle report: " + str(len(results)) + " markets analyzed, " + str(report["buy_sell_signals"]) + " signals, " + str(opened_count) + " new positions; daily guard " + ("BLOCKED" if guard["blocked"] else "CLEAR") + ".")
     data["agent_status"] = {
         "Prices": "completed", "Research": "completed",
         "Signals": "completed", "Sizing": "completed",
