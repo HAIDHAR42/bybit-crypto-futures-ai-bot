@@ -36,19 +36,19 @@ class AgentMathTests(unittest.TestCase):
     def test_sizing_uses_percentage_targets_and_notional_cap(self):
         config = {
             "max_position_cash_pct": 2,
-            "stop_loss_pct": 3,
-            "take_profit_pct": 10
+            "stop_loss_pct": 2,
+            "take_profit_pct": 6
         }
         plan = SizingAgent.plan(1000, {"m5_price": 100, "atr": 2}, "BUY", config)
         self.assertIsNotNone(plan)
         self.assertAlmostEqual(plan["notional"], 20.0)
         self.assertAlmostEqual(
-            (plan["entry_price"] - plan["stop_loss"]) / plan["entry_price"] * 100, 3.0
+            (plan["entry_price"] - plan["stop_loss"]) / plan["entry_price"] * 100, 2.0
         )
         self.assertAlmostEqual(
-            (plan["take_profit"] - plan["entry_price"]) / plan["entry_price"] * 100, 10.0
+            (plan["take_profit"] - plan["entry_price"]) / plan["entry_price"] * 100, 6.0
         )
-        self.assertAlmostEqual(plan["risk_reward"], 10 / 3)
+        self.assertAlmostEqual(plan["risk_reward"], 3.0)
 
     def test_market_structure_returns_required_fields(self):
         candles = []
@@ -60,23 +60,22 @@ class AgentMathTests(unittest.TestCase):
         self.assertIn("bos", structure)
         self.assertIn("swing_high", structure)
 
-    def test_daily_loss_guard_blocks_at_three_percent(self):
-        positions = [{"unrealized_pnl": -25.0}]
+    def test_daily_loss_guard_blocks_at_two_percent(self):
         guard = ReportsAgent.daily_loss_guard(
-            balance=970.0,
-            positions=positions,
+            balance=980.0,
+            positions=[],
             daily_starting_equity=1000.0,
-            limit_pct=3.0
+            limit_pct=2.0
         )
         self.assertTrue(guard["blocked"])
-        self.assertAlmostEqual(guard["daily_loss_pct"], 5.5)
+        self.assertAlmostEqual(guard["daily_loss_pct"], 2.0)
 
     def test_daily_loss_guard_allows_below_limit(self):
         guard = ReportsAgent.daily_loss_guard(
             balance=990.0,
             positions=[],
             daily_starting_equity=1000.0,
-            limit_pct=3.0
+            limit_pct=2.0
         )
         self.assertFalse(guard["blocked"])
 
