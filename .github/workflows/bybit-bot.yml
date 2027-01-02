@@ -46,7 +46,6 @@ jobs:
           PY
 
       - name: Smoke-test OKX public market data
-        if: ${{ fromJSON('["okx"]')[0] == 'okx' && success() }}
         run: |
           python - <<'PY'
           import requests
