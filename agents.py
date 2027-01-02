@@ -264,28 +264,29 @@ class SizingAgent:
         if price <= 0:
             return None
 
-        # Each paper position targets a fixed USD profit/loss amount.
-        # Position notional remains capped by max_position_cash_pct.
+        # Position size is capped by account balance percentage.
+        # TP/SL are percentage moves from each position's entry price.
         max_notional = balance * config.get("max_position_cash_pct", 2) / 100.0
         quantity = max_notional / price
         if quantity <= 0:
             return None
 
-        stop_loss_usd = float(config.get("stop_loss_usd", 3.0))
-        take_profit_usd = float(config.get("take_profit_usd", 10.0))
-        if stop_loss_usd <= 0 or take_profit_usd <= 0:
+        stop_loss_pct = float(config.get("stop_loss_pct", 3.0))
+        take_profit_pct = float(config.get("take_profit_pct", 10.0))
+        if stop_loss_pct <= 0 or take_profit_pct <= 0:
             return None
 
-        sl_distance = stop_loss_usd / quantity
-        tp_distance = take_profit_usd / quantity
         direction = 1 if signal == "BUY" else -1
+        sl_distance = price * stop_loss_pct / 100.0
+        tp_distance = price * take_profit_pct / 100.0
         sl = price - sl_distance if direction == 1 else price + sl_distance
         tp = price + tp_distance if direction == 1 else price - tp_distance
-        rr = take_profit_usd / stop_loss_usd
+        rr = take_profit_pct / stop_loss_pct
 
         return {"entry_price": price, "quantity": quantity,
                 "stop_loss": sl, "take_profit": tp,
-                "risk_cash": stop_loss_usd, "notional": quantity * price,
+                "risk_cash": max_notional * stop_loss_pct / 100.0,
+                "notional": quantity * price,
                 "risk_reward": rr, "direction": direction}
 
 
