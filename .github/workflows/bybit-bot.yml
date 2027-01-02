@@ -75,7 +75,7 @@ jobs:
           btc = next((x for x in tickers if x.get("instId") == "BTC-USDT-SWAP"), None)
           assert btc and float(btc.get("last") or 0) > 0, "BTC ticker missing/invalid"
 
-          for bar in ("1H", "15m"):
+          for bar in ("4H", "1H", "15m", "5m"):
               candles = get(
                   "/api/v5/market/candles",
                   {"instId": "BTC-USDT-SWAP", "bar": bar, "limit": "300"}
