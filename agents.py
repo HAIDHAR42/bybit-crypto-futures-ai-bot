@@ -260,25 +260,33 @@ class SizingAgent:
     def plan(balance, research, signal, config):
         if signal not in ("BUY", "SELL") or balance <= 0:
             return None
-        price, volatility = research["m5_price"], research["atr"]
-        if price <= 0 or volatility <= 0:
+        price = research["m5_price"]
+        if price <= 0:
             return None
-        risk_cash = balance * config["risk_per_trade_pct"] / 100.0
-        sl_distance = volatility * config["stop_loss_atr_multiplier"]
-        tp_distance = volatility * config["take_profit_atr_multiplier"]
-        qty_by_risk = risk_cash / sl_distance
-        max_notional = balance * config.get("max_position_cash_pct", 20) / 100.0
-        quantity = min(qty_by_risk, max_notional / price)
+
+        # Each paper position targets a fixed USD profit/loss amount.
+        # Position notional remains capped by max_position_cash_pct.
+        max_notional = balance * config.get("max_position_cash_pct", 2) / 100.0
+        quantity = max_notional / price
+        if quantity <= 0:
+            return None
+
+        stop_loss_usd = float(config.get("stop_loss_usd", 3.0))
+        take_profit_usd = float(config.get("take_profit_usd", 10.0))
+        if stop_loss_usd <= 0 or take_profit_usd <= 0:
+            return None
+
+        sl_distance = stop_loss_usd / quantity
+        tp_distance = take_profit_usd / quantity
         direction = 1 if signal == "BUY" else -1
         sl = price - sl_distance if direction == 1 else price + sl_distance
         tp = price + tp_distance if direction == 1 else price - tp_distance
-        rr = tp_distance / sl_distance
-        if quantity <= 0 or rr < config.get("minimum_risk_reward", 2.0):
-            return None
+        rr = take_profit_usd / stop_loss_usd
+
         return {"entry_price": price, "quantity": quantity,
-                "stop_loss": sl, "take_profit": tp, "risk_cash": risk_cash,
-                "notional": quantity * price, "risk_reward": rr,
-                "direction": direction}
+                "stop_loss": sl, "take_profit": tp,
+                "risk_cash": stop_loss_usd, "notional": quantity * price,
+                "risk_reward": rr, "direction": direction}
 
 
 class OrdersAgent:
