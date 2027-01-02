@@ -4,6 +4,7 @@ import os
 import time
 import requests
 from datetime import datetime, timezone
+from agents import PricesAgent, ResearchAgent, SignalsAgent, SizingAgent, OrdersAgent, TradeAgent, ReportsAgent
 
 # BYBIT CRYPTO FUTURES AI BOT V2.0
 # PAPER TRADING ONLY - NO REAL ORDERS
@@ -11,7 +12,7 @@ from datetime import datetime, timezone
 CONFIG_FILE = "config.json"
 DATA_FILE = "paper_data.json"
 
-BASE_URL = "https://api.bytick.com"
+BASE_URLS = ("https://api.bybit.com", "https://api.bytick.com")
 FEE_RATE = 0.0006
 MAX_RETRIES = 3
 REQUEST_DELAY = 0.15
@@ -20,6 +21,16 @@ SESSION = requests.Session()
 SESSION.headers.update({
     "User-Agent": "Bybit-Crypto-AI-Paper-Bot/2.0"
 })
+
+
+def config_provider():
+    provider = str(_ACTIVE_CONFIG.get("market_data_provider", "bybit")).lower()
+    if provider not in ("bybit", "okx"):
+        raise RuntimeError(f"Unsupported market_data_provider: {provider}")
+    return provider
+
+
+_ACTIVE_CONFIG = {}
 
 
 def now():
@@ -62,37 +73,84 @@ def save_data(data):
 
 
 def api_get(endpoint, params):
-    for attempt in range(MAX_RETRIES):
-        try:
-            response = SESSION.get(
-                BASE_URL + endpoint,
-                params=params,
-                timeout=25
-            )
+    last_error = None
 
-            response.raise_for_status()
-            result = response.json()
+    for base_url in BASE_URLS:
+        for attempt in range(MAX_RETRIES):
+            try:
+                response = SESSION.get(
+                    base_url + endpoint,
+                    params=params,
+                    timeout=25
+                )
 
-            if result.get("retCode") == 0:
-                return result.get("result", {})
+                # Try the documented alternate Bybit hostname if this one
+                # is unavailable from the current runner network.
+                if response.status_code == 403:
+                    last_error = RuntimeError(
+                        f"Bybit access blocked by upstream network policy (HTTP 403) at {base_url}"
+                    )
+                    break
 
-            if result.get("retCode") in (10006, 10018):
-                time.sleep(2 + attempt * 2)
-                continue
+                response.raise_for_status()
+                result = response.json()
 
-            raise ValueError(
-                result.get("retMsg", "Bybit API error")
-            )
+                if result.get("retCode") == 0:
+                    return result.get("result", {})
 
-        except requests.RequestException:
-            if attempt == MAX_RETRIES - 1:
-                raise
-            time.sleep(2 + attempt)
+                if result.get("retCode") in (10006, 10018):
+                    time.sleep(2 + attempt * 2)
+                    continue
 
-    raise RuntimeError("Bybit API request failed")
+                raise ValueError(result.get("retMsg", "Bybit API error"))
+
+            except requests.RequestException as error:
+                last_error = error
+                if attempt == MAX_RETRIES - 1:
+                    break
+                time.sleep(2 + attempt)
+
+    raise RuntimeError(
+        f"All official Bybit API hosts failed. Last error: {last_error}"
+    )
+
+
+def okx_get(endpoint, params):
+    response = SESSION.get(
+        "https://www.okx.com" + endpoint,
+        params=params,
+        timeout=25
+    )
+    response.raise_for_status()
+    payload = response.json()
+    if payload.get("code") != "0":
+        raise RuntimeError(
+            f"OKX public market-data error: {payload.get('code')} {payload.get('msg')}"
+        )
+    return payload.get("data", [])
+
+
+def to_okx_swap_id(symbol):
+    if not symbol.endswith("USDT"):
+        raise ValueError(f"Unsupported USDT perpetual symbol: {symbol}")
+    base = symbol[:-4]
+    return f"{base}-USDT-SWAP"
 
 
 def get_all_symbols():
+    if config_provider() == "okx":
+        instruments = okx_get(
+            "/api/v5/public/instruments",
+            {"instType": "SWAP"}
+        )
+        return sorted({
+            item["instId"].replace("-", "").replace("SWAP", "")
+            for item in instruments
+            if item.get("state") == "live"
+            and item.get("settleCcy") == "USDT"
+            and item.get("instId", "").endswith("-USDT-SWAP")
+        })
+
     symbols = []
     cursor = None
     seen_cursors = set()
@@ -132,6 +190,26 @@ def get_all_symbols():
 
 
 def get_tickers():
+    if config_provider() == "okx":
+        rows = okx_get(
+            "/api/v5/market/tickers",
+            {"instType": "SWAP"}
+        )
+        tickers = {}
+        for item in rows:
+            inst_id = item.get("instId", "")
+            if not inst_id.endswith("-USDT-SWAP"):
+                continue
+            symbol = inst_id.replace("-", "").replace("SWAP", "")
+            last = float(item.get("last") or 0)
+            base_volume = float(item.get("volCcy24h") or 0)
+            tickers[symbol] = {
+                "lastPrice": str(last),
+                "turnover24h": str(last * base_volume),
+                "market_data_provider": "OKX"
+            }
+        return tickers
+
     result = api_get(
         "/v5/market/tickers",
         {"category": "linear"}
@@ -144,6 +222,36 @@ def get_tickers():
 
 
 def fetch_candles(symbol, interval):
+    if config_provider() == "okx":
+        okx_interval = {"240": "4H", "60": "1H", "15": "15m", "5": "5m"}.get(interval)
+        if not okx_interval:
+            raise ValueError(f"Unsupported OKX candle interval: {interval}")
+        rows = okx_get(
+            "/api/v5/market/candles",
+            {
+                "instId": to_okx_swap_id(symbol),
+                "bar": okx_interval,
+                "limit": 300
+            }
+        )
+        # OKX returns newest first. Keep only completed candles, then
+        # restore chronological order for the indicators.
+        completed = [
+            item for item in rows
+            if len(item) >= 9 and item[8] == "1"
+        ]
+        candles = []
+        for item in reversed(completed):
+            candles.append({
+                "time": int(item[0]),
+                "open": float(item[1]),
+                "high": float(item[2]),
+                "low": float(item[3]),
+                "close": float(item[4]),
+                "volume": float(item[6])
+            })
+        return candles
+
     result = api_get(
         "/v5/market/kline",
         {
@@ -268,98 +376,41 @@ def calculate_atr(candles, period=14):
 
 
 def analyze_market(symbol, config):
-    h1 = fetch_candles(symbol, "60")
-    m15 = fetch_candles(symbol, "15")
-
-    if len(h1) < 200 or len(m15) < 200:
+    # Prices Agent: obtain completed H4/H1/M15/M5 candles.
+    h4 = PricesAgent.candles(fetch_candles, symbol, "240")
+    h1 = PricesAgent.candles(fetch_candles, symbol, "60")
+    m15 = PricesAgent.candles(fetch_candles, symbol, "15")
+    m5 = PricesAgent.candles(fetch_candles, symbol, "5")
+    if min(len(h4), len(h1), len(m15), len(m5)) < 200:
         return None
 
-    h1_closes = [x["close"] for x in h1]
-    m15_closes = [x["close"] for x in m15]
-
-    fast_h1 = calculate_ema(
-        h1_closes, config["ema_fast"]
-    )
-
-    slow_h1 = calculate_ema(
-        h1_closes, config["ema_slow"]
-    )
-
-    fast_m15 = calculate_ema(
-        m15_closes, config["ema_fast"]
-    )
-
-    slow_m15 = calculate_ema(
-        m15_closes, config["ema_slow"]
-    )
-
-    rsi = calculate_rsi(
-        m15_closes, config["rsi_period"]
-    )
-
-    macd = calculate_macd(m15_closes)
-    atr = calculate_atr(m15)
-
-    if any(x is None for x in (
-        fast_h1, slow_h1,
-        fast_m15, slow_m15,
-        rsi, macd, atr
-    )):
+    # Research Agent: trend, structure, liquidity, OB, FVG, momentum and ATR.
+    research = ResearchAgent.analyze(h4, h1, m15, m5, config)
+    if not research:
         return None
 
-    volume_values = [
-        x["volume"] for x in m15[-21:-1]
-    ]
-
-    if not volume_values:
-        return None
-
-    average_volume = sum(volume_values) / len(volume_values)
-    current_volume = m15[-1]["volume"]
-
-    volume_confirmed = current_volume > average_volume
-
-    bullish = (
-        fast_h1 > slow_h1
-        and fast_m15 > slow_m15
-        and rsi >= config["minimum_rsi_buy"]
-        and macd["histogram"] > 0
-        and volume_confirmed
-    )
-
-    bearish = (
-        fast_h1 < slow_h1
-        and fast_m15 < slow_m15
-        and rsi <= config["maximum_rsi_sell"]
-        and macd["histogram"] < 0
-        and volume_confirmed
-    )
-
-    signal = "HOLD"
-
-    if bullish:
-        signal = "BUY"
-    elif bearish:
-        signal = "SELL"
-
+    # Signals Agent: only confirmed M5 engulfing with aligned higher-timeframe bias.
+    signal, score, reasons = SignalsAgent.decide(research, config)
     return {
         "symbol": symbol,
-        "price": m15[-1]["close"],
-        "rsi": rsi,
-        "macd": macd["macd"],
-        "macd_signal": macd["signal"],
-        "macd_histogram": macd["histogram"],
-        "atr": atr,
-        "h1_trend": (
-            "BULLISH" if fast_h1 > slow_h1
-            else "BEARISH"
-        ),
-        "m15_trend": (
-            "BULLISH" if fast_m15 > slow_m15
-            else "BEARISH"
-        ),
-        "volume_confirmed": volume_confirmed,
-        "signal": signal
+        "price": research["m5_price"],
+        "rsi": research["rsi"],
+        "macd": research["macd"]["line"],
+        "macd_signal": research["macd"]["signal"],
+        "macd_histogram": research["macd"]["histogram"],
+        "atr": research["atr"],
+        "h4_trend": research["h4_trend"],
+        "h1_trend": research["h1_trend"],
+        "h1_structure": research["h1_structure"],
+        "m15_structure": research["m15_structure"],
+        "liquidity_sweep": research["liquidity_sweep"],
+        "order_block": research["order_block"],
+        "fvg": research["fvg"],
+        "m5_engulfing": research["m5_engulfing"],
+        "signal": signal,
+        "score": score,
+        "reasons": reasons,
+        "market_data_provider": config_provider().upper()
     }
 
 
@@ -419,6 +470,9 @@ def manage_positions(data, results):
 
         price = prices[symbol]
         direction = position["direction"]
+        position["unrealized_pnl"] = round(
+            TradeAgent.unrealized(position, price), 4
+        )
 
         if direction == 1:
             if price <= position["stop_loss"]:
@@ -450,99 +504,41 @@ def manage_positions(data, results):
 def open_position(data, result, config):
     if config.get("paper_trading_only") is not True:
         raise RuntimeError("REAL TRADING IS DISABLED")
-
-    symbol = result["symbol"]
-
-    if any(
-        p["symbol"] == symbol
-        for p in data["positions"]
-    ):
+    if result.get("score", 0) < config.get("minimum_score", 70):
         return
-
-    if len(data["positions"]) >= config["max_open_positions"]:
+    plan = SizingAgent.plan(data["balance"], {
+        "m5_price": result["price"],
+        "atr": result["atr"]
+    }, result["signal"], config)
+    if not plan:
         return
-
-    signal = result["signal"]
-
-    if signal not in ("BUY", "SELL"):
-        return
-
-    price = result["price"]
-    atr = result["atr"]
-
-    if price <= 0 or atr <= 0:
-        return
-
-    direction = 1 if signal == "BUY" else -1
-
-    sl_distance = (
-        atr * config["stop_loss_atr_multiplier"]
+    opened = OrdersAgent.paper_open(
+        data, result["symbol"], plan, config, config_provider().upper()
     )
-
-    tp_distance = (
-        atr * config["take_profit_atr_multiplier"]
-    )
-
-    risk_amount = (
-        data["balance"]
-        * config["risk_per_trade_pct"] / 100
-    )
-
-    quantity = risk_amount / sl_distance
-
-    # Maximum 20% notional per position
-    max_notional = data["balance"] * 0.20
-    quantity = min(quantity, max_notional / price)
-
-    if direction == 1:
-        stop_loss = price - sl_distance
-        take_profit = price + tp_distance
-    else:
-        stop_loss = price + sl_distance
-        take_profit = price - tp_distance
-
-    entry_fee = price * quantity * FEE_RATE
-
-    if entry_fee >= data["balance"]:
-        return
-
-    position = {
-        "symbol": symbol,
-        "direction": direction,
-        "entry_price": price,
-        "quantity": quantity,
-        "stop_loss": stop_loss,
-        "take_profit": take_profit,
-        "entry_fee": entry_fee,
-        "time": now()
-    }
-
-    data["balance"] -= entry_fee
-    data["positions"].append(position)
-
-    data["trades"].append({
-        "symbol": symbol,
-        "action": signal,
-        "entry_price": price,
-        "quantity": quantity,
-        "entry_fee": round(entry_fee, 4),
-        "time": now(),
-        "type": "PAPER"
-    })
-
-    print("PAPER TRADE OPENED:", symbol, signal)
+    if opened:
+        print(
+            "PAPER TRADE OPENED:", result["symbol"], result["signal"],
+            "| SCORE:", result["score"],
+            "| R:R:", round(plan["risk_reward"], 2),
+            "| RISK USD:", round(plan["risk_cash"], 2)
+        )
 
 
 def run_cycle():
+    global _ACTIVE_CONFIG
     config = load_config()
+    _ACTIVE_CONFIG = config
 
     if config.get("paper_trading_only") is not True:
         raise RuntimeError("PAPER TRADING ONLY MODE REQUIRED")
 
     data = load_data(config)
+    data.pop("last_error", None)
+    data["market_data_provider"] = config_provider().upper()
 
     print("=" * 50)
     print("BYBIT CRYPTO FUTURES AI BOT V2.0")
+    print("MARKET DATA PROVIDER:", config_provider().upper())
     print("MODE: PAPER TRADING ONLY")
     print("BALANCE:", round(data["balance"], 2))
     print("=" * 50)
@@ -571,18 +567,26 @@ def run_cycle():
     results = []
 
     for index, symbol in enumerate(candidates, 1):
+        # Keep each candidate's own 24h turnover for correct setup ranking.
+        ticker = tickers.get(symbol) or {}
+        turnover = float(ticker.get("turnover24h", 0))
+
         try:
             result = analyze_market(symbol, config)
 
             if result:
+                result["turnover_24h_usd"] = turnover
                 results.append(result)
 
                 print(
                     f"[{index}/{len(candidates)}]",
                     symbol,
                     "| RSI:", round(result["rsi"], 2),
+                    "| H4:", result["h4_trend"],
                     "| H1:", result["h1_trend"],
-                    "| M15:", result["m15_trend"],
+                    "| H1 STRUCTURE:", result["h1_structure"]["trend"],
+                    "| M15 STRUCTURE:", result["m15_structure"]["trend"],
+                    "| M5 CONFIRM:", result["m5_engulfing"],
                     "| MACD:", round(result["macd_histogram"], 6),
                     "| SIGNAL:", result["signal"]
                 )
@@ -600,20 +604,98 @@ def run_cycle():
 
     manage_positions(data, results)
 
-    for result in results:
-        open_position(data, result, config)
+    # Daily equity baseline is persisted in UTC. Existing positions continue
+    # to be managed even when the daily loss circuit breaker blocks new entries.
+    utc_day = datetime.now(timezone.utc).date().isoformat()
+    current_equity = data["balance"] + sum(
+        p.get("unrealized_pnl", 0) for p in data["positions"]
+    )
+    if data.get("daily_guard_date") != utc_day:
+        data["daily_guard_date"] = utc_day
+        data["daily_starting_equity"] = current_equity
+
+    guard = ReportsAgent.daily_loss_guard(
+        data["balance"],
+        data["positions"],
+        data.get("daily_starting_equity", current_equity),
+        config.get("daily_loss_limit_pct", 3.0)
+    )
+    data["daily_guard"] = guard
+    print(
+        "DAILY LOSS GUARD:", "BLOCK NEW TRADES" if guard["blocked"] else "CLEAR",
+        "| DAILY P/L:", guard["daily_pnl"],
+        "| DAILY LOSS %:", guard["daily_loss_pct"]
+    )
+
+    # Rank eligible signals so the bot chooses the strongest setups first,
+    # rather than whichever symbol happened to appear first alphabetically.
+    ranked_entries = sorted(
+        (
+            item for item in results
+            if item.get("signal") in ("BUY", "SELL")
+            and item.get("score", 0) >= config.get("minimum_score", 70)
+        ),
+        key=lambda item: (
+            item.get("score", 0),
+            item.get("turnover_24h_usd", 0)
+        ),
+        reverse=True
+    )
+    print("RANKED ELIGIBLE ENTRIES:", len(ranked_entries))
+    for rank, item in enumerate(ranked_entries[:10], 1):
+        print(
+            "TOP SETUP", rank, item["symbol"],
+            "|", item["signal"], "| SCORE:", item["score"],
+            "| 24H TURNOVER USD:", round(item.get("turnover_24h_usd", 0), 2)
+        )
+
+    opened_before = len(data["positions"])
+    if not guard["blocked"]:
+        for result in ranked_entries:
+            open_position(data, result, config)
+    else:
+        print("Daily loss limit reached; no new paper positions will be opened.")
+    opened_count = len(data["positions"]) - opened_before
+
+    report = ReportsAgent.snapshot(
+        data, len(results),
+        sum(1 for item in results if item["signal"] in ("BUY", "SELL")),
+        opened_count
+    )
+    data["latest_report"] = report
+    data["agent_status"] = {
+        "Prices": "completed", "Research": "completed",
+        "Signals": "completed", "Sizing": "completed",
+        "Orders": "paper-only", "Trade": "completed", "Reports": "completed"
+    }
 
     save_data(data)
 
     print("=" * 50)
+    print("SEVEN AGENTS: Prices | Research | Signals | Sizing | Orders | Trade | Reports")
     print("ANALYZED MARKETS:", len(results))
+    print("CONFIRMED SIGNALS:", report["buy_sell_signals"])
+    print("NEW PAPER POSITIONS:", report["new_positions"])
     print("OPEN POSITIONS:", len(data["positions"]))
     print("TOTAL TRADES:", len(data["trades"]))
     print("FINAL BALANCE:", round(data["balance"], 2))
+    print("DAILY LOSS GUARD:", "BLOCKED" if data["daily_guard"]["blocked"] else "CLEAR")
     print("CYCLE COMPLETED")
     print("=" * 50)
 
 
 if __name__ == "__main__":
-    run_cycle()
-    
+    try:
+        run_cycle()
+    except Exception as error:
+        # Preserve a truthful state snapshot even when market data is blocked.
+        try:
+            config = load_config()
+            data = load_data(config)
+            data["last_error"] = str(error)[:1000]
+            save_data(data)
+        except Exception as save_error:
+            print("STATE SAVE ERROR:", str(save_error))
+        print("BOT CYCLE FAILED:", str(error))
+        raise
+

@@ -1,0 +1,199 @@
+{
+    "balance": 1000.1150128086384,
+    "positions": [
+        {
+            "symbol": "BZUSDT",
+            "market_data_provider": "OKX",
+            "direction": 1,
+            "entry_price": 99.57,
+            "quantity": 2.0083961032439492,
+            "stop_loss": 98.46535714285714,
+            "take_profit": 101.7792857142857,
+            "entry_fee": 0.11998559999999998,
+            "time": "2027-01-02T11:54:05.324630+00:00",
+            "unrealized_pnl": -0.4218
+        },
+        {
+            "symbol": "CLUSDT",
+            "market_data_provider": "OKX",
+            "direction": 1,
+            "entry_price": 91.35,
+            "quantity": 2.188856079693487,
+            "stop_loss": 90.16392857142857,
+            "take_profit": 93.72214285714286,
+            "entry_fee": 0.119971201728,
+            "time": "2027-01-02T11:54:05.324643+00:00",
+            "unrealized_pnl": -1.7949
+        },
+        {
+            "symbol": "GRASSUSDT",
+            "market_data_provider": "OKX",
+            "direction": 1,
+            "entry_price": 0.3584,
+            "quantity": 557.8348455347501,
+            "stop_loss": 0.3504607142857143,
+            "take_profit": 0.3742785714285714,
+            "entry_fee": 0.11995680518379266,
+            "time": "2027-01-02T11:54:05.324668+00:00",
+            "unrealized_pnl": 2.3429
+        },
+        {
+            "symbol": "TRUMPUSDT",
+            "market_data_provider": "OKX",
+            "direction": -1,
+            "entry_price": 0.6688,
+            "quantity": 299.1492474950942,
+            "stop_loss": 0.6788714285714286,
+            "take_profit": 0.6486571428571428,
+            "entry_fee": 0.12004261003483138,
+            "risk_cash": 10.003550836235949,
+            "risk_reward": 2.0,
+            "time": "2027-01-02T16:40:01.239427+00:00"
+        },
+        {
+            "symbol": "CXMTUSDT",
+            "market_data_provider": "OKX",
+            "direction": -1,
+            "entry_price": 5.275,
+            "quantity": 37.923603450751095,
+            "stop_loss": 5.292035714285714,
+            "take_profit": 5.240928571428572,
+            "entry_fee": 0.12002820492162722,
+            "risk_cash": 10.0023504101356,
+            "risk_reward": 2.0,
+            "time": "2027-01-02T16:40:01.239487+00:00"
+        }
+    ],
+    "trades": [
+        {
+            "symbol": "ARXUSDT",
+            "market_data_provider": "OKX",
+            "action": "BUY",
+            "entry_price": 0.2161,
+            "quantity": 925.4974548819991,
+            "entry_fee": 0.12,
+            "time": "2027-01-02T11:54:05.324586+00:00",
+            "type": "PAPER"
+        },
+        {
+            "symbol": "BZUSDT",
+            "market_data_provider": "OKX",
+            "action": "BUY",
+            "entry_price": 99.57,
+            "quantity": 2.0083961032439492,
+            "entry_fee": 0.12,
+            "time": "2027-01-02T11:54:05.324633+00:00",
+            "type": "PAPER"
+        },
+        {
+            "symbol": "CLUSDT",
+            "market_data_provider": "OKX",
+            "action": "BUY",
+            "entry_price": 91.35,
+            "quantity": 2.188856079693487,
+            "entry_fee": 0.12,
+            "time": "2027-01-02T11:54:05.324646+00:00",
+            "type": "PAPER"
+        },
+        {
+            "symbol": "GRASSUSDT",
+            "market_data_provider": "OKX",
+            "action": "BUY",
+            "entry_price": 0.3584,
+            "quantity": 557.8348455347501,
+            "entry_fee": 0.12,
+            "time": "2027-01-02T11:54:05.324671+00:00",
+            "type": "PAPER"
+        },
+        {
+            "symbol": "LIGHTUSDT",
+            "market_data_provider": "OKX",
+            "action": "BUY",
+            "entry_price": 0.2999,
+            "quantity": 666.5689139000254,
+            "entry_fee": 0.1199,
+            "time": "2027-01-02T11:54:05.324693+00:00",
+            "type": "PAPER"
+        },
+        {
+            "symbol": "ARXUSDT",
+            "action": "CLOSE",
+            "entry_price": 0.2161,
+            "exit_price": 0.2224,
+            "quantity": 925.4974548819991,
+            "gross_profit": 5.8306,
+            "entry_fee": 0.12,
+            "exit_fee": 0.1235,
+            "net_profit": 5.5871,
+            "reason": "TAKE PROFIT",
+            "time": "2027-01-02T16:40:01.239011+00:00",
+            "type": "PAPER"
+        },
+        {
+            "symbol": "LIGHTUSDT",
+            "action": "CLOSE",
+            "entry_price": 0.2999,
+            "exit_price": 0.29294642857142855,
+            "quantity": 666.5689139000254,
+            "gross_profit": -4.635,
+            "entry_fee": 0.1199,
+            "exit_fee": 0.1172,
+            "net_profit": -4.8721,
+            "reason": "STOP LOSS",
+            "time": "2027-01-02T16:40:01.239093+00:00",
+            "type": "PAPER"
+        },
+        {
+            "symbol": "TRUMPUSDT",
+            "market_data_provider": "OKX",
+            "action": "SELL",
+            "entry_price": 0.6688,
+            "quantity": 299.1492474950942,
+            "entry_fee": 0.120043,
+            "risk_reward": 2.0,
+            "type": "PAPER",
+            "time": "2027-01-02T16:40:01.239427+00:00"
+        },
+        {
+            "symbol": "CXMTUSDT",
+            "market_data_provider": "OKX",
+            "action": "SELL",
+            "entry_price": 5.275,
+            "quantity": 37.923603450751095,
+            "entry_fee": 0.120028,
+            "risk_reward": 2.0,
+            "type": "PAPER",
+            "time": "2027-01-02T16:40:01.239487+00:00"
+        }
+    ],
+    "last_update": "2027-01-02T16:40:01.239585+00:00",
+    "market_data_provider": "OKX",
+    "latest_report": {
+        "analyzed_markets": 355,
+        "buy_sell_signals": 3,
+        "new_positions": 2,
+        "open_positions": 5,
+        "closed_trades": 2,
+        "total_trades": 9,
+        "balance": 1000.115,
+        "unrealized_pnl": 0.1262,
+        "market_data_provider": "OKX"
+    },
+    "agent_status": {
+        "Prices": "completed",
+        "Research": "completed",
+        "Signals": "completed",
+        "Sizing": "completed",
+        "Orders": "paper-only",
+        "Trade": "completed",
+        "Reports": "completed"
+    },
+    "daily_guard_date": "2027-01-02",
+    "daily_starting_equity": 1007.065143982721,
+    "daily_guard": {
+        "equity": 1000.4813,
+        "daily_pnl": -6.5839,
+        "daily_loss_pct": 0.6538,
+        "blocked": false
+    }
+}
