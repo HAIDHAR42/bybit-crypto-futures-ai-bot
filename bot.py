@@ -652,6 +652,7 @@ def run_cycle():
         raise RuntimeError("PAPER TRADING ONLY MODE REQUIRED")
 
     data = load_data(config)
+    data["market_data_provider"] = config_provider().upper()
 
     print("=" * 50)
     print("BYBIT CRYPTO FUTURES AI BOT V2.0")
