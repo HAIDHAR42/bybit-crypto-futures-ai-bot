@@ -45,6 +45,46 @@ jobs:
           print("Market data provider:", config["market_data_provider"])
           PY
 
+      - name: Smoke-test OKX public market data
+        if: ${{ fromJSON('["okx"]')[0] == 'okx' && success() }}
+        run: |
+          python - <<'PY'
+          import requests
+
+          base = "https://www.okx.com"
+          session = requests.Session()
+          session.headers.update({"User-Agent": "Bybit-Paper-Bot-Market-Data-Test/2.1"})
+
+          def get(path, params):
+              response = session.get(base + path, params=params, timeout=20)
+              response.raise_for_status()
+              payload = response.json()
+              assert payload.get("code") == "0", payload
+              return payload["data"]
+
+          instruments = get("/api/v5/public/instruments", {"instType": "SWAP"})
+          assert any(
+              x.get("instId") == "BTC-USDT-SWAP" and x.get("state") == "live"
+              for x in instruments
+          ), "BTC-USDT-SWAP not found as a live OKX instrument"
+
+          tickers = get("/api/v5/market/tickers", {"instType": "SWAP"})
+          btc = next((x for x in tickers if x.get("instId") == "BTC-USDT-SWAP"), None)
+          assert btc and float(btc.get("last") or 0) > 0, "BTC ticker missing/invalid"
+
+          for bar in ("1H", "15m"):
+              candles = get(
+                  "/api/v5/market/candles",
+                  {"instId": "BTC-USDT-SWAP", "bar": bar, "limit": "300"}
+              )
+              completed = [x for x in candles if len(x) >= 9 and x[8] == "1"]
+              assert len(completed) >= 200, f"Only {len(completed)} completed {bar} candles"
+              print(f"{bar}: {len(completed)} completed candles")
+
+          print("OKX public market-data smoke test passed.")
+          print("BTC-USDT-SWAP last price:", btc["last"])
+          PY
+
       - name: Run paper trading bot
         run: python -u bot.py
 
