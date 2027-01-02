@@ -1,2 +1,0 @@
-Temporary GitHub write-access verification.
-This file is only a connection test and is not used by the bot.
