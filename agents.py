@@ -177,7 +177,10 @@ class ResearchAgent:
         fvg = fair_value_gap(m15)
         current_price = m5[-1]["close"]
         in_order_block = bool(ob and ob["low"] <= current_price <= ob["high"])
-        in_fvg = bool(fvg and fvg["low"] <= current_price <= fvg["high"])
+        in_fvg = bool(
+            fvg and fvg["direction"] == h1_trend
+            and fvg["low"] <= current_price <= fvg["high"]
+        )
         return {
             "h4_trend": h4_trend, "h1_trend": h1_trend,
             "h1_structure": h1_structure, "m15_structure": m15_structure,
@@ -210,6 +213,7 @@ class SignalsAgent:
             rsi_ok = research["rsi"] >= config["minimum_rsi_buy"]
             macd_ok = research["macd"]["histogram"] > 0
             candle_ok = research["m5_engulfing"] == "BULLISH"
+            volume_ok = research["m15_volume"] > research["m15_average_volume"]
             sweep_ok = research["liquidity_sweep"] == "BULLISH"
             bos_ok = (research["h1_structure"]["bos"] == "BULLISH"
                       or research["h1_structure"]["choch"] == "BULLISH"
@@ -218,17 +222,19 @@ class SignalsAgent:
             if rsi_ok: reasons.append("RSI bullish")
             if macd_ok: reasons.append("MACD momentum positive")
             if candle_ok: reasons.append("M5 bullish engulfing")
+            if volume_ok: reasons.append("M15 volume expansion")
             if sweep_ok: reasons.append("sell-side liquidity swept")
             if bos_ok: reasons.append("bullish BOS/CHOCH")
             zone_ok = research["in_order_block"] or research["in_fvg"]
             if zone_ok: reasons.append("price inside bullish OB/FVG zone")
             context_ok = sweep_ok or bos_ok or zone_ok
-            if rsi_ok and macd_ok and candle_ok and context_ok:
-                return "BUY", min(100, 60 + 10 * sum([rsi_ok, macd_ok, candle_ok, context_ok])), reasons
+            if rsi_ok and macd_ok and candle_ok and volume_ok and context_ok:
+                return "BUY", min(100, 50 + 10 * sum([rsi_ok, macd_ok, candle_ok, volume_ok, context_ok])), reasons
         else:
             rsi_ok = research["rsi"] <= config["maximum_rsi_sell"]
             macd_ok = research["macd"]["histogram"] < 0
             candle_ok = research["m5_engulfing"] == "BEARISH"
+            volume_ok = research["m15_volume"] > research["m15_average_volume"]
             sweep_ok = research["liquidity_sweep"] == "BEARISH"
             bos_ok = (research["h1_structure"]["bos"] == "BEARISH"
                       or research["h1_structure"]["choch"] == "BEARISH"
@@ -237,13 +243,14 @@ class SignalsAgent:
             if rsi_ok: reasons.append("RSI bearish")
             if macd_ok: reasons.append("MACD momentum negative")
             if candle_ok: reasons.append("M5 bearish engulfing")
+            if volume_ok: reasons.append("M15 volume expansion")
             if sweep_ok: reasons.append("buy-side liquidity swept")
             if bos_ok: reasons.append("bearish BOS/CHOCH")
             zone_ok = research["in_order_block"] or research["in_fvg"]
             if zone_ok: reasons.append("price inside bearish OB/FVG zone")
             context_ok = sweep_ok or bos_ok or zone_ok
-            if rsi_ok and macd_ok and candle_ok and context_ok:
-                return "SELL", min(100, 60 + 10 * sum([rsi_ok, macd_ok, candle_ok, context_ok])), reasons
+            if rsi_ok and macd_ok and candle_ok and volume_ok and context_ok:
+                return "SELL", min(100, 50 + 10 * sum([rsi_ok, macd_ok, candle_ok, volume_ok, context_ok])), reasons
         return "HOLD", 0, reasons or ["entry confirmation incomplete"]
 
 
