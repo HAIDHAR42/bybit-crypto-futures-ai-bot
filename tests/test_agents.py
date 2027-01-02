@@ -2,7 +2,7 @@ import unittest
 
 from agents import (
     ema, rsi, atr, fair_value_gap, engulfing, market_structure,
-    liquidity_sweep, market_structure, SizingAgent, OrdersAgent
+    liquidity_sweep, SizingAgent, OrdersAgent, ReportsAgent
 )
 
 
@@ -55,6 +55,26 @@ class AgentMathTests(unittest.TestCase):
         self.assertIn("trend", structure)
         self.assertIn("bos", structure)
         self.assertIn("swing_high", structure)
+
+    def test_daily_loss_guard_blocks_at_three_percent(self):
+        positions = [{"unrealized_pnl": -25.0}]
+        guard = ReportsAgent.daily_loss_guard(
+            balance=970.0,
+            positions=positions,
+            daily_starting_equity=1000.0,
+            limit_pct=3.0
+        )
+        self.assertTrue(guard["blocked"])
+        self.assertAlmostEqual(guard["daily_loss_pct"], 5.5)
+
+    def test_daily_loss_guard_allows_below_limit(self):
+        guard = ReportsAgent.daily_loss_guard(
+            balance=990.0,
+            positions=[],
+            daily_starting_equity=1000.0,
+            limit_pct=3.0
+        )
+        self.assertFalse(guard["blocked"])
 
     def test_orders_agent_refuses_non_paper_mode(self):
         with self.assertRaises(RuntimeError):
