@@ -109,7 +109,6 @@
             "type": "PAPER"
         }
     ],
-    "last_update": "2027-01-02T11:54:05.324759+00:00",
-    "last_error": "All official Bybit API hosts failed. Last error: Bybit access blocked by upstream network policy (HTTP 403) at https://api.bytick.com",
+    "last_update": "2027-01-02T12:02:15.797999+00:00",
     "market_data_provider": "OKX"
 }
