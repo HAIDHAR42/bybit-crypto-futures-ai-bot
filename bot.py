@@ -137,6 +137,17 @@ def to_okx_swap_id(symbol):
     return f"{base}-USDT-SWAP"
 
 
+def is_crypto_perpetual_symbol(symbol):
+    """Exclude commodity/metal-linked tickers from the crypto-only scanner."""
+    base = str(symbol).upper()
+    if base.endswith("USDT"):
+        base = base[:-4]
+    excluded = set(_ACTIVE_CONFIG.get("excluded_non_crypto_bases", [
+        "XAU", "XAG", "XCU", "XPT", "XPD", "GOLD", "SILVER",
+        "COPPER", "WTI", "BRENT", "OIL"
+    ]))
+    return base not in excluded
+
 def get_all_symbols():
     if config_provider() == "okx":
         instruments = okx_get(
@@ -149,6 +160,9 @@ def get_all_symbols():
             if item.get("state") == "live"
             and item.get("settleCcy") == "USDT"
             and item.get("instId", "").endswith("-USDT-SWAP")
+            and is_crypto_perpetual_symbol(
+                item["instId"].replace("-", "").replace("SWAP", "")
+            )
         })
 
     symbols = []
@@ -175,6 +189,7 @@ def get_all_symbols():
                 item.get("quoteCoin") == "USDT"
                 and item.get("settleCoin") == "USDT"
                 and item.get("contractType") == "LinearPerpetual"
+                and is_crypto_perpetual_symbol(item.get("symbol", ""))
             ):
                 symbols.append(item["symbol"])
 
