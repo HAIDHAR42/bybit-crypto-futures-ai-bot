@@ -22,6 +22,16 @@ SESSION.headers.update({
 })
 
 
+def config_provider():
+    provider = str(_ACTIVE_CONFIG.get("market_data_provider", "bybit")).lower()
+    if provider not in ("bybit", "okx"):
+        raise RuntimeError(f"Unsupported market_data_provider: {provider}")
+    return provider
+
+
+_ACTIVE_CONFIG = {}
+
+
 def now():
     return datetime.now(timezone.utc).isoformat()
 
@@ -104,7 +114,42 @@ def api_get(endpoint, params):
     )
 
 
+def okx_get(endpoint, params):
+    response = SESSION.get(
+        "https://www.okx.com" + endpoint,
+        params=params,
+        timeout=25
+    )
+    response.raise_for_status()
+    payload = response.json()
+    if payload.get("code") != "0":
+        raise RuntimeError(
+            f"OKX public market-data error: {payload.get('code')} {payload.get('msg')}"
+        )
+    return payload.get("data", [])
+
+
+def to_okx_swap_id(symbol):
+    if not symbol.endswith("USDT"):
+        raise ValueError(f"Unsupported USDT perpetual symbol: {symbol}")
+    base = symbol[:-4]
+    return f"{base}-USDT-SWAP"
+
+
 def get_all_symbols():
+    if config_provider() == "okx":
+        instruments = okx_get(
+            "/api/v5/public/instruments",
+            {"instType": "SWAP"}
+        )
+        return sorted({
+            item["instId"].replace("-", "").replace("SWAP", "")
+            for item in instruments
+            if item.get("state") == "live"
+            and item.get("settleCcy") == "USDT"
+            and item.get("instId", "").endswith("-USDT-SWAP")
+        })
+
     symbols = []
     cursor = None
     seen_cursors = set()
@@ -144,6 +189,26 @@ def get_all_symbols():
 
 
 def get_tickers():
+    if config_provider() == "okx":
+        rows = okx_get(
+            "/api/v5/market/tickers",
+            {"instType": "SWAP"}
+        )
+        tickers = {}
+        for item in rows:
+            inst_id = item.get("instId", "")
+            if not inst_id.endswith("-USDT-SWAP"):
+                continue
+            symbol = inst_id.replace("-", "").replace("SWAP", "")
+            last = float(item.get("last") or 0)
+            base_volume = float(item.get("volCcy24h") or 0)
+            tickers[symbol] = {
+                "lastPrice": str(last),
+                "turnover24h": str(last * base_volume),
+                "market_data_provider": "OKX"
+            }
+        return tickers
+
     result = api_get(
         "/v5/market/tickers",
         {"category": "linear"}
@@ -156,6 +221,36 @@ def get_tickers():
 
 
 def fetch_candles(symbol, interval):
+    if config_provider() == "okx":
+        okx_interval = {"60": "1H", "15": "15m"}.get(interval)
+        if not okx_interval:
+            raise ValueError(f"Unsupported OKX candle interval: {interval}")
+        rows = okx_get(
+            "/api/v5/market/candles",
+            {
+                "instId": to_okx_swap_id(symbol),
+                "bar": okx_interval,
+                "limit": 300
+            }
+        )
+        # OKX returns newest first. Keep only completed candles, then
+        # restore chronological order for the indicators.
+        completed = [
+            item for item in rows
+            if len(item) >= 9 and item[8] == "1"
+        ]
+        candles = []
+        for item in reversed(completed):
+            candles.append({
+                "time": int(item[0]),
+                "open": float(item[1]),
+                "high": float(item[2]),
+                "low": float(item[3]),
+                "close": float(item[4]),
+                "volume": float(item[6])
+            })
+        return candles
+
     result = api_get(
         "/v5/market/kline",
         {
@@ -371,7 +466,8 @@ def analyze_market(symbol, config):
             else "BEARISH"
         ),
         "volume_confirmed": volume_confirmed,
-        "signal": signal
+        "signal": signal,
+        "market_data_provider": config_provider().upper()
     }
 
 
@@ -520,6 +616,7 @@ def open_position(data, result, config):
 
     position = {
         "symbol": symbol,
+        "market_data_provider": result.get("market_data_provider", config_provider().upper()),
         "direction": direction,
         "entry_price": price,
         "quantity": quantity,
@@ -534,6 +631,7 @@ def open_position(data, result, config):
 
     data["trades"].append({
         "symbol": symbol,
+        "market_data_provider": result.get("market_data_provider", config_provider().upper()),
         "action": signal,
         "entry_price": price,
         "quantity": quantity,
@@ -546,7 +644,9 @@ def open_position(data, result, config):
 
 
 def run_cycle():
+    global _ACTIVE_CONFIG
     config = load_config()
+    _ACTIVE_CONFIG = config
 
     if config.get("paper_trading_only") is not True:
         raise RuntimeError("PAPER TRADING ONLY MODE REQUIRED")
@@ -555,6 +655,7 @@ def run_cycle():
 
     print("=" * 50)
     print("BYBIT CRYPTO FUTURES AI BOT V2.0")
+    print("MARKET DATA PROVIDER:", config_provider().upper())
     print("MODE: PAPER TRADING ONLY")
     print("BALANCE:", round(data["balance"], 2))
     print("=" * 50)
