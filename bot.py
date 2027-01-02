@@ -567,6 +567,10 @@ def run_cycle():
     results = []
 
     for index, symbol in enumerate(candidates, 1):
+        # Keep each candidate's own 24h turnover for correct setup ranking.
+        ticker = tickers.get(symbol) or {}
+        turnover = float(ticker.get("turnover24h", 0))
+
         try:
             result = analyze_market(symbol, config)
 
