@@ -1,0 +1,7 @@
+{
+    "balance": 1000.0,
+    "positions": [],
+    "trades": [],
+    "last_update": "2027-01-02T11:43:40.548389+00:00",
+    "last_error": "All official Bybit API hosts failed. Last error: Bybit access blocked by upstream network policy (HTTP 403) at https://api.bytick.com"
+}
