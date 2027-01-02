@@ -3,7 +3,7 @@ name: Bybit Paper Trading Bot
 on:
   push:
     branches:
-      - fix/bybit-paper-runner-20270102
+      - main
   workflow_dispatch:
   schedule:
     - cron: "*/5 * * * *"
