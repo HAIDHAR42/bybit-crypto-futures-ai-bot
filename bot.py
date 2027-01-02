@@ -599,9 +599,35 @@ def run_cycle():
 
     manage_positions(data, results)
 
+    # Daily equity baseline is persisted in UTC. Existing positions continue
+    # to be managed even when the daily loss circuit breaker blocks new entries.
+    utc_day = datetime.now(timezone.utc).date().isoformat()
+    current_equity = data["balance"] + sum(
+        p.get("unrealized_pnl", 0) for p in data["positions"]
+    )
+    if data.get("daily_guard_date") != utc_day:
+        data["daily_guard_date"] = utc_day
+        data["daily_starting_equity"] = current_equity
+
+    guard = ReportsAgent.daily_loss_guard(
+        data["balance"],
+        data["positions"],
+        data.get("daily_starting_equity", current_equity),
+        config.get("daily_loss_limit_pct", 3.0)
+    )
+    data["daily_guard"] = guard
+    print(
+        "DAILY LOSS GUARD:", "BLOCK NEW TRADES" if guard["blocked"] else "CLEAR",
+        "| DAILY P/L:", guard["daily_pnl"],
+        "| DAILY LOSS %:", guard["daily_loss_pct"]
+    )
+
     opened_before = len(data["positions"])
-    for result in results:
-        open_position(data, result, config)
+    if not guard["blocked"]:
+        for result in results:
+            open_position(data, result, config)
+    else:
+        print("Daily loss limit reached; no new paper positions will be opened.")
     opened_count = len(data["positions"]) - opened_before
 
     report = ReportsAgent.snapshot(
@@ -626,6 +652,7 @@ def run_cycle():
     print("OPEN POSITIONS:", len(data["positions"]))
     print("TOTAL TRADES:", len(data["trades"]))
     print("FINAL BALANCE:", round(data["balance"], 2))
+    print("DAILY LOSS GUARD:", "BLOCKED" if data["daily_guard"]["blocked"] else "CLEAR")
     print("CYCLE COMPLETED")
     print("=" * 50)
 
