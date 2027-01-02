@@ -37,7 +37,8 @@ jobs:
       - name: Validate configuration and compile bot
         run: |
           python -m json.tool config.json > /dev/null
-          python -m py_compile bot.py
+          python -m py_compile bot.py agents.py tests/test_agents.py
+          python -m unittest discover -s tests -v
           python - <<'PY'
           import json
           with open("config.json", encoding="utf-8") as f:
