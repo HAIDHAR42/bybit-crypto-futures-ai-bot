@@ -11,7 +11,7 @@
             "take_profit": 0.2224,
             "entry_fee": 0.12,
             "time": "2027-01-02T11:54:05.324544+00:00",
-            "unrealized_pnl": 1.3882
+            "unrealized_pnl": 1.2031
         },
         {
             "symbol": "BZUSDT",
@@ -23,7 +23,7 @@
             "take_profit": 101.7792857142857,
             "entry_fee": 0.11998559999999998,
             "time": "2027-01-02T11:54:05.324630+00:00",
-            "unrealized_pnl": 0.6427
+            "unrealized_pnl": 0.241
         },
         {
             "symbol": "CLUSDT",
@@ -35,7 +35,7 @@
             "take_profit": 93.72214285714286,
             "entry_fee": 0.119971201728,
             "time": "2027-01-02T11:54:05.324643+00:00",
-            "unrealized_pnl": 0.2846
+            "unrealized_pnl": -0.2846
         },
         {
             "symbol": "GRASSUSDT",
@@ -47,7 +47,7 @@
             "take_profit": 0.3742785714285714,
             "entry_fee": 0.11995680518379266,
             "time": "2027-01-02T11:54:05.324668+00:00",
-            "unrealized_pnl": 0.9483
+            "unrealized_pnl": 1.5062
         },
         {
             "symbol": "LIGHTUSDT",
@@ -59,7 +59,7 @@
             "take_profit": 0.31380714285714284,
             "entry_fee": 0.11994241036717057,
             "time": "2027-01-02T11:54:05.324690+00:00",
-            "unrealized_pnl": 1.1998
+            "unrealized_pnl": 4.9993
         }
     ],
     "trades": [
@@ -114,17 +114,17 @@
             "type": "PAPER"
         }
     ],
-    "last_update": "2027-01-02T12:11:06.520062+00:00",
+    "last_update": "2027-01-02T12:28:05.016066+00:00",
     "market_data_provider": "OKX",
     "latest_report": {
-        "analyzed_markets": 243,
+        "analyzed_markets": 348,
         "buy_sell_signals": 1,
         "new_positions": 0,
         "open_positions": 5,
         "closed_trades": 0,
         "total_trades": 5,
         "balance": 999.4001,
-        "unrealized_pnl": 4.4636,
+        "unrealized_pnl": 7.665,
         "market_data_provider": "OKX"
     },
     "agent_status": {
@@ -135,5 +135,13 @@
         "Orders": "paper-only",
         "Trade": "completed",
         "Reports": "completed"
+    },
+    "daily_guard_date": "2027-01-02",
+    "daily_starting_equity": 1007.065143982721,
+    "daily_guard": {
+        "equity": 1007.0651,
+        "daily_pnl": 0.0,
+        "daily_loss_pct": 0.0,
+        "blocked": false
     }
 }
